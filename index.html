@@ -1,0 +1,1092 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>ICCE 2026 旅のしおり</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<style>
+/* Layout: one left-aligned reading column. The 7-day strip in the header is the map of the trip;
+   everything below is ordered by "what do I need next": tasks, days, talks, flights, transfer, hotel, paperwork, packing. */
+:root{
+  --paper:#f2f6f4;      /* cool green-tinted white */
+  --surface:#ffffff;
+  --ink:#14302b;        /* deep pine */
+  --muted:#586e69;
+  --pounamu:#0f6b5c;    /* greenstone: links, conference days, done */
+  --tint:#e0efea;
+  --kowhai:#f2c230;     /* kōwhai yellow: today, things still to do */
+  --flag-bg:#fdf3cf;
+  --flag-ink:#5a4300;
+  --line:#d3deda;
+  --jp:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;
+  --sign:"Barlow Semi Condensed","Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0d1816;--surface:#14221f;--ink:#e3eeea;--muted:#93a9a3;--pounamu:#5fc7b0;--tint:#17302a;
+  --kowhai:#f2c230;--flag-bg:#33290a;--flag-ink:#f3d97e;--line:#263b36;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0d1816;--surface:#14221f;--ink:#e3eeea;--muted:#93a9a3;--pounamu:#5fc7b0;--tint:#17302a;
+  --kowhai:#f2c230;--flag-bg:#33290a;--flag-ink:#f3d97e;--line:#263b36;color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--ink);font-family:var(--jp);font-size:16px;line-height:1.75;font-weight:400}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.wrap{max-width:46rem;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--pounamu);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--pounamu);outline-offset:3px;border-radius:4px}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+ul,ol{padding-left:1.3em}
+h1,h2,h3{text-wrap:balance;line-height:1.35}
+.num{font-family:var(--sign);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.note{font-size:13px;color:var(--muted);line-height:1.7}
+.stack{display:grid;gap:12px}
+.stack>*{min-width:0}
+
+/* header */
+.top{padding-block:36px 24px}
+.top .wrap{display:grid;gap:20px}
+.top h1{font-size:clamp(30px,7.5vw,46px);font-weight:900;letter-spacing:-.01em}
+.top h1 .num{font-weight:700;letter-spacing:0}
+.where{color:var(--muted);font-size:15px}
+.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;list-style:none;padding:0}
+.strip a{display:grid;gap:2px;justify-items:center;align-content:start;height:100%;padding:8px 2px 10px;border-radius:8px;background:var(--surface);color:var(--ink);text-decoration:none;text-align:center;border:2px solid transparent}
+.strip a:hover{border-color:var(--line)}
+.strip .conf a{background:var(--tint)}
+.strip .today a{border-color:var(--kowhai)}
+.strip .wd{font-size:11px;color:var(--muted)}
+.strip .dd{font-family:var(--sign);font-weight:700;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+.strip .what{font-size:11px;line-height:1.35;font-weight:700}
+.now{font-size:14px;color:var(--muted)}
+.now b{color:var(--ink);font-weight:700}
+
+/* sticky section nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--paper);border-block:1px solid var(--line)}
+.nav .wrap{display:flex;gap:20px;overflow-x:auto;white-space:nowrap;padding-block:10px;scrollbar-width:none}
+.nav a{font-size:13px;font-weight:700;color:var(--ink);text-decoration:none}
+.nav a:hover{color:var(--pounamu);text-decoration:underline}
+
+/* sections */
+main{display:grid;gap:12px;padding-block:24px 64px}
+main>section{display:grid;gap:16px;scroll-margin-top:calc(56px + env(safe-area-inset-top,0px));min-width:0}
+main>section>*{min-width:0}
+main>section>h2{font-size:22px;font-weight:900}
+h3{font-size:16px;font-weight:700}
+h4{font-size:13px;font-weight:700;color:var(--pounamu)}
+.panel{background:var(--surface);border-radius:12px;padding:18px}
+
+/* tasks still open: the one flagged block on the page */
+.todo{background:var(--flag-bg);border-radius:12px;padding:20px 18px;gap:14px}
+.todo-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.todo-head h2{font-size:22px;font-weight:900}
+.count{background:var(--kowhai);color:#2b2000;font-weight:700;font-size:13px;border-radius:99px;padding:1px 12px}
+.todo-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.todo-cols>div{display:grid;gap:8px;align-content:start;min-width:0}
+.todo h3{color:var(--flag-ink)}
+@media (max-width:640px){.todo-cols{grid-template-columns:1fr}}
+
+.checks{list-style:none;padding:0;display:grid;gap:2px}
+.checks label{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;padding:6px 0;cursor:pointer;font-size:15px;line-height:1.6}
+.checks input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--pounamu)}
+.checks input:checked+span{color:var(--muted);text-decoration:line-through}
+
+/* days */
+.day{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:8px 16px;padding-block:16px;border-top:1px solid var(--line);scroll-margin-top:calc(56px + env(safe-area-inset-top,0px))}
+.day:first-of-type{border-top:0;padding-top:0}
+.day-date{font-family:var(--sign);font-weight:700;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}
+.day-date small{font-family:var(--jp);font-size:13px;font-weight:700;color:var(--muted);margin-left:4px}
+.day.today .day-date{box-shadow:inset 0 -10px 0 var(--kowhai);display:inline-block;color:var(--ink)}
+.day-body{display:grid;gap:12px;min-width:0}
+.events{border-left:2px solid var(--line);padding-left:20px;display:grid;gap:14px}
+.ev{position:relative;display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:0 12px}
+.ev::before{content:"";position:absolute;left:-27px;top:.5em;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--pounamu)}
+.ev.talk::before{background:var(--pounamu)}
+.ev.trip::before{background:var(--kowhai);border-color:var(--kowhai)}
+.st.no{background:var(--line);color:var(--muted)}
+.plinks{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:13px;font-weight:700;margin-top:4px}
+.ev time{font-family:var(--sign);font-weight:600;font-size:17px;font-variant-numeric:tabular-nums}
+.ev b{font-weight:700}
+.ev p{grid-column:2;font-size:13px;color:var(--muted)}
+@media (max-width:560px){
+  .day{grid-template-columns:1fr}
+  .ev{grid-template-columns:1fr}
+  .ev p{grid-column:1}
+}
+
+/* talks */
+.talks{list-style:none;padding:0;display:grid}
+.talks li{display:grid;grid-template-columns:4.5rem 7.5rem minmax(0,1fr);gap:2px 14px;padding:12px 0;border-top:1px solid var(--line);align-items:baseline}
+.talks li:first-child{border-top:0;padding-top:0}
+.talks .d{font-size:14px;font-weight:700}
+.talks .t{font-family:var(--sign);font-weight:600;font-size:17px;font-variant-numeric:tabular-nums}
+.talks .who{font-weight:700}
+.talks .room{display:block;font-size:13px;color:var(--muted);font-weight:400}
+@media (max-width:480px){.talks li{grid-template-columns:4rem minmax(0,1fr)}.talks .w{grid-column:1/-1}}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 14px;font-size:14px;font-weight:700;text-decoration:none}
+.btn:hover{border-color:var(--pounamu);color:var(--pounamu)}
+button.btn{font-family:inherit;cursor:pointer}
+
+/* flights */
+.flights{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:640px){.flights{grid-template-columns:1fr}}
+.leg{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px}
+.apt{display:grid}
+.apt b{font-family:var(--sign);font-weight:700;font-size:34px;line-height:1;letter-spacing:.02em}
+.apt span{font-family:var(--sign);font-weight:600;font-size:18px;font-variant-numeric:tabular-nums}
+.apt small{font-family:var(--jp);font-size:11px;color:var(--muted)}
+.apt.end{text-align:right}
+.via{display:flex;align-items:center;gap:8px;font-family:var(--sign);font-weight:600;font-size:14px;color:var(--pounamu)}
+.via::before,.via::after{content:"";flex:1;height:2px;background:var(--line)}
+.flag{background:var(--flag-bg);color:var(--flag-ink);border-radius:8px;padding:10px 12px;font-size:14px}
+.flag b{display:block}
+
+/* steps and lists */
+.steps{display:grid;gap:10px;padding-left:1.4em}
+.steps li::marker{font-family:var(--sign);font-weight:700;color:var(--pounamu)}
+.plain{display:grid;gap:6px;font-size:15px}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;padding:10px 0;font-size:15px}
+details>.in{padding:0 0 14px;display:grid;gap:10px}
+details>.in>*{min-width:0}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.facts div{display:grid}
+.facts dt{font-size:12px;color:var(--muted)}
+.facts dd{margin:0;font-weight:700}
+.facts dd .num{font-size:24px;font-weight:700}
+.facts dd small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+@media (max-width:480px){.facts{grid-template-columns:1fr 1fr}}
+.places{list-style:none;padding:0;display:grid}
+.places li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding:12px 0;border-top:1px solid var(--line)}
+.places li:first-child{border-top:0;padding-top:0}
+.places div{min-width:0}
+.places b{display:block}
+
+/* paperwork */
+.apply{list-style:none;padding:0;display:grid;counter-reset:a}
+.apply li{counter-increment:a;display:grid;grid-template-columns:1.6rem minmax(0,1fr) auto;gap:2px 10px;padding:12px 0;border-top:1px solid var(--line);align-items:baseline}
+.apply li:first-child{border-top:0;padding-top:0}
+.apply li::before{content:counter(a);font-family:var(--sign);font-weight:700;font-size:18px;color:var(--pounamu)}
+.apply p{grid-column:2/-1;font-size:13px;color:var(--muted)}
+.st{font-size:12px;font-weight:700;border-radius:99px;padding:1px 10px;white-space:nowrap}
+.st.done{background:var(--tint);color:var(--pounamu)}
+.st.wait{background:var(--flag-bg);color:var(--flag-ink)}
+.st.open{background:var(--kowhai);color:#2b2000}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:34rem;font-size:13px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-top:1px solid var(--line)}
+th{font-weight:700;border-top:0;color:var(--muted)}
+td ul{display:grid;gap:4px}
+
+/* packing */
+.pack{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.pack>div{display:grid;gap:12px;align-content:start;min-width:0}
+.pack .grp{display:grid;gap:4px}
+@media (max-width:640px){.pack{grid-template-columns:1fr}}
+.pack-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.memo{display:grid;gap:10px;font-size:14px}
+
+/* collapsible dashboard rows */
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px}
+details.sec{border:0;background:var(--surface);border-radius:12px}
+.sec>summary{display:flex;align-items:center;gap:12px;padding:14px 18px;list-style:none}
+.sec>summary::-webkit-details-marker{display:none}
+.sec>summary::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin-top:-4px}
+.sec[open]>summary::after{transform:rotate(225deg);margin-top:4px}
+.sec h2{font-size:19px;font-weight:900;flex:none}
+.sec .sum{flex:1;min-width:0;text-align:right;font-size:13px;color:var(--muted);line-height:1.5}
+.sec-in{display:grid;gap:16px;padding:4px 18px 18px}
+.sec-in>*{min-width:0}
+.sec .panel{background:var(--paper)}
+.sw{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;cursor:pointer}
+.sw input{appearance:none;-webkit-appearance:none;flex:none;width:38px;height:22px;border-radius:99px;background:var(--muted);position:relative;margin:0;cursor:pointer;transition:background .15s}
+.sw input::before{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw input:checked{background:var(--pounamu)}
+.sw input:checked::before{transform:translateX(16px)}
+@media (prefers-reduced-motion:reduce){.sw input,.sw input::before{transition:none}}
+.hide-done li:has(input:checked){display:none}
+.talks-only .ev:not(.talk),.talks-only .day:not(:has(.talk)){display:none}
+
+/* flow diagrams: boxes in a row on wide screens, a column on phones */
+.flow{list-style:none;padding:0;margin:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:24px}
+.flow li{position:relative;display:grid;align-content:start;gap:2px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px;min-width:0}
+.flow li+li::before{content:"";position:absolute;left:-17px;top:50%;width:9px;height:9px;border-top:2px solid var(--pounamu);border-right:2px solid var(--pounamu);transform:translateY(-50%) rotate(45deg)}
+.flow .fn{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--pounamu);color:var(--paper);font-family:var(--sign);font-weight:700;font-size:13px}
+.flow b{font-size:14px;line-height:1.4}
+.flow .tm{font-family:var(--sign);font-weight:600;font-size:15px;font-variant-numeric:tabular-nums;color:var(--pounamu)}
+.flow li.opt{border-style:dashed}
+.flow li.goal{background:var(--tint);border-color:var(--pounamu)}
+.flow li.done{background:var(--tint);border-color:var(--pounamu)}
+.flow li.wait{background:var(--flag-bg);border-color:var(--kowhai)}
+.flow li.open{border:2px solid var(--kowhai)}
+.flow li.done .fn{background:var(--pounamu)}
+.flow li.wait .fn,.flow li.open .fn{background:var(--kowhai);color:#2b2000}
+@media (max-width:640px){
+  .flow{grid-auto-flow:row;grid-auto-columns:auto;gap:22px}
+  .flow li{grid-template-columns:22px minmax(0,1fr) auto;align-items:center;column-gap:10px;padding:8px 12px}
+  .flow li .tm{grid-column:3;grid-row:1}
+  .flow li+li::before{left:50%;top:-16px;transform:translateX(-50%) rotate(135deg)}
+}
+/* proportional time bar */
+.tbar{display:grid;gap:6px}
+.tbar .segs{display:grid;grid-template-columns:var(--cols)}
+.tbar .ticks{position:relative;height:20px}
+.tbar .ticks span{position:absolute;top:0;transform:translateX(-50%)}
+.tbar .ticks span:first-child{transform:none}
+.tbar .ticks span:last-child{transform:translateX(-100%)}
+.tbar .ticks span{font-family:var(--sign);font-weight:600;font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.tbar .segs{position:relative;height:48px;border-radius:8px;overflow:visible}
+.tbar .seg{display:grid;place-items:center;font-size:12px;font-weight:700;line-height:1.2;text-align:center;padding:0 2px;overflow:hidden;border-right:2px solid var(--surface)}
+.tbar .seg:first-child{border-radius:8px 0 0 8px}
+.tbar .seg:last-child{border-radius:0 8px 8px 0;border-right:0}
+.tbar .s1{background:var(--line);color:var(--ink)}
+.tbar .s2{background:var(--kowhai);color:#2b2000}
+.tbar .s3{background:var(--tint);color:var(--ink)}
+.tbar .s4{background:var(--pounamu);color:var(--paper)}
+.tbar .mk{position:absolute;top:-6px;bottom:-6px;width:0;border-left:2px solid var(--ink)}
+.tbar .mk.dash{border-left-style:dashed}
+.tbar .legend{position:relative;height:34px;font-size:12px;font-weight:700}
+@media (max-width:640px){.tbar .legend{height:68px}.tbar .legend>span.lo{top:34px}.tbar .ticks .minor{display:none}}
+.tbar .legend>span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap;line-height:1.3;text-align:center}
+.tbar .legend .num{font-size:13px}
+/* compact two- or three-column tables that fit a phone */
+table.fit{min-width:0}
+table.fit th:first-child,table.fit td:first-child{white-space:nowrap;font-weight:700}
+table.fit td:first-child{color:var(--ink)}
+.places-t td .st{display:inline-block;margin:0 4px 4px 0}
+.places-t .lk{display:flex;flex-wrap:wrap;gap:2px 10px;font-weight:700}
+/* sightseeing cards: a drawn tile says what kind of place it is; the chip says when */
+.spots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr));gap:12px}
+.spot{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;background:var(--paper);border-radius:12px;padding:14px;min-width:0}
+.spot .pic{width:64px;height:64px;border-radius:14px;display:grid;place-items:center;background:var(--tint);color:var(--pounamu)}
+.spot.cand .pic{background:var(--flag-bg);color:var(--flag-ink)}
+.spot.skip .pic{background:var(--line);color:var(--muted)}
+.spot .pic svg{width:42px;height:42px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.spot .pic svg .dot{fill:currentColor;stroke:none}
+.spot-b{display:grid;gap:6px;min-width:0;align-content:start}
+.spot-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 10px}
+.spot h3{font-size:16px;line-height:1.35}
+.spot h3 .ja{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+.spot .what{font-size:14px;line-height:1.65}
+.spot-m{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;margin:0;font-size:13px}
+.spot-m div{display:contents}
+.spot-m dt{color:var(--muted)}
+.spot-m dd{margin:0;font-weight:700}
+.spot .why{font-size:13px;color:var(--muted)}
+.spot .lk{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13px;font-weight:700}
+.spot.hit{animation:hit 2.2s ease-out}
+details.skipbox{border-top:0;border-bottom:0}
+details.skipbox>summary{font-size:15px}
+.free-t td a{font-weight:700}
+@media (max-width:420px){.spot{grid-template-columns:48px minmax(0,1fr);gap:12px;padding:12px}.spot .pic{width:48px;height:48px;border-radius:12px}.spot .pic svg{width:32px;height:32px}}
+.money-t td:nth-child(2){white-space:nowrap}
+@media (max-width:640px){
+  table.stack-t{min-width:0}
+  .stack-t thead{display:none}
+  .stack-t tr{display:grid;gap:4px;padding:12px 0;border-top:1px solid var(--line)}
+  .stack-t tbody tr:first-child{border-top:0}
+  .stack-t td{border:0;padding:0;white-space:normal!important}
+  .stack-t td:first-child{font-size:15px}
+  .stack-t td[data-l]{display:grid;grid-template-columns:8em minmax(0,1fr);gap:8px}
+  .stack-t td[data-l]::before{content:attr(data-l);color:var(--muted);font-weight:700}
+}
+/* jumps between schedule and details */
+[id]{scroll-margin-top:calc(64px + env(safe-area-inset-top,0px))}
+.go{font-size:12px;font-weight:700;white-space:nowrap;margin-left:6px}
+.back{display:inline-block;font-size:12px;font-weight:700;white-space:nowrap}
+.hit{animation:hit 2.2s ease-out}
+@keyframes hit{0%,55%{background-color:var(--flag-bg);box-shadow:0 0 0 4px var(--kowhai)}100%{box-shadow:0 0 0 4px transparent}}
+@media (prefers-reduced-motion:reduce){.hit{animation:none;box-shadow:0 0 0 4px var(--kowhai)}}
+a.st{text-decoration:none}
+a.st:hover{text-decoration:underline}
+.talks .d a{color:inherit}
+tr.hit td{background:var(--flag-bg)}
+.talks .bk{grid-column:3}
+@media (max-width:480px){.talks .bk{grid-column:2}}
+footer{border-top:1px solid var(--line);padding-block:20px 32px}
+footer .wrap{display:grid;gap:6px}
+@media print{.nav{display:none}}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="stack" style="gap:6px">
+      <h1><span class="num">ICCE 2026</span> 旅のしおり</h1>
+      <p class="where">11/29（日）〜12/5（土）　クライストチャーチ（ニュージーランド）</p>
+    </div>
+    <ol class="strip" id="strip" aria-label="7日間の流れ">
+      <li data-d="11/29"><a href="#d1129"><span class="wd">日</span><span class="dd">29</span><span class="what">羽田発</span></a></li>
+      <li data-d="11/30"><a href="#d1130"><span class="wd">月</span><span class="dd">30</span><span class="what">現地着</span></a></li>
+      <li data-d="12/01"><a href="#d1201"><span class="wd">火</span><span class="dd">1</span><span class="what">ラボ訪問</span></a></li>
+      <li data-d="12/02" class="conf"><a href="#d1202"><span class="wd">水</span><span class="dd">2</span><span class="what">山口</span></a></li>
+      <li data-d="12/03" class="conf"><a href="#d1203"><span class="wd">木</span><span class="dd">3</span><span class="what">三浦<br>阿部</span></a></li>
+      <li data-d="12/04" class="conf"><a href="#d1204"><span class="wd">金</span><span class="dd">4</span><span class="what">江添<br>大石</span></a></li>
+      <li data-d="12/05"><a href="#d1205"><span class="wd">土</span><span class="dd">5</span><span class="what">帰国</span></a></li>
+    </ol>
+  </div>
+</header>
+
+<nav class="nav" aria-label="目次">
+  <div class="wrap">
+    <a href="#days">日程</a>
+    <a href="#talks">発表</a>
+    <a href="#sight">観光</a>
+    <a href="#flights">フライト</a>
+    <a href="#transfer">空港移動</a>
+    <a href="#return">帰国手続き</a>
+    <a href="#stay">ホテル・地図</a>
+    <a href="#apply">経費精算</a>
+    <a href="#pack">持ち物</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<div class="bar" style="padding-block:8px 0;justify-content:flex-end">
+    <button class="btn" type="button" id="toggleAll">すべて開く</button>
+</div>
+
+<section id="days"><details class="sec" open>
+  <summary><h2>日程</h2></summary>
+  <div class="sec-in">
+  <div class="bar"><label class="sw" for="s-talks"><input type="checkbox" role="switch" id="s-talks"><span>発表だけ表示</span></label></div>
+  <div id="dayList"></div>
+</div></details></section>
+
+<section id="talks"><details class="sec">
+  <summary><h2>発表</h2></summary>
+  <div class="sec-in">
+  <p>会場：Rydges Latimer Christchurch（30 Latimer Square）</p>
+  <ul class="talks">
+    <li id="t-yamaguchi"><span class="w"><span class="d"><a href="#d1202">12/2 水</a></span></span><span class="t">14:55–15:10</span><span class="who">山口<span class="room">C1 Session C、Savoy 2（セッション 14:30–15:30）</span></span><span class="bk"><a class="back" href="#days">日程へ戻る</a></span></li>
+    <li id="t-miura"><span class="w"><span class="d"><a href="#d1203">12/3 木</a></span></span><span class="t">10:30–10:45</span><span class="who">三浦<span class="room">C1 Session N、Windsor（セッション 10:05–11:15）</span></span><span class="bk"><a class="back" href="#days">日程へ戻る</a></span></li>
+    <li id="t-abe"><span class="w"><span class="d"><a href="#d1203">12/3 木</a></span></span><span class="t">13:25–14:55</span><span class="who">阿部<span class="room">Poster Session、Savoy 2＋Savoy East＋Windsor</span></span><span class="bk"><a class="back" href="#days">日程へ戻る</a></span></li>
+    <li id="t-ezoe"><span class="w"><span class="d"><a href="#d1204">12/4 金</a></span></span><span class="t">11:30–11:45</span><span class="who">江添<span class="room">C1 Session J、Savoy 2（セッション 11:05–12:15）</span></span><span class="bk"><a class="back" href="#days">日程へ戻る</a></span></li>
+    <li id="t-oishi"><span class="w"><span class="d"><a href="#d1204">12/4 金</a></span></span><span class="t">12:00–12:15</span><span class="who">大石<span class="room">C1 Session J、Savoy 2（セッション 11:05–12:15）</span></span><span class="bk"><a class="back" href="#days">日程へ戻る</a></span></li>
+  </ul>
+  <div class="links">
+    <a class="btn" href="https://icce2026.csse.canterbury.ac.nz/" target="_blank" rel="noopener">公式サイトを開く</a>
+    <a class="btn" href="https://icce2026.csse.canterbury.ac.nz/program/" target="_blank" rel="noopener">公式プログラムを開く</a>
+  </div>
+</div></details></section>
+
+<section id="sight"><details class="sec" open>
+  <summary><h2>観光</h2></summary>
+  <div class="sec-in">
+  <h3>空き時間に入れられる候補</h3>
+  <div class="scroll"><table class="fit free-t">
+    <thead><tr><th>空き時間</th><th>長さ</th><th>候補</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#d1201">12/1 午前</a></td><td>約2時間</td><td><a href="#pl-tram">トラム</a>で中心部を一周</td></tr>
+      <tr><td><a href="#d1201">12/1 13:20–14:50</a></td><td>約1.5時間</td><td><a href="#pl-gallery">美術館</a>（ラボビジット前に戻れる）</td></tr>
+      <tr><td><a href="#d1202">12/2 18:00〜</a></td><td>夜</td><td><a href="#pl-gallery">美術館</a>（水曜は21時まで）→ New Regent Street</td></tr>
+      <tr><td><a href="#d1204">12/4 13:15–16:00</a></td><td>約2.5時間</td><td><a href="#pl-punting">パンティング</a>＋<a href="#pl-botanic">植物園</a>、または<a href="#pl-gondola">ゴンドラ</a></td></tr>
+    </tbody>
+  </table></div>
+  <h3>日程に入れた場所</h3>
+  <div class="spots">
+      <article class="spot sched" id="pl-riverside">
+        <div class="pic"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 18h32l-4-9H12z"/><path d="M8 18c0 3.5 5.3 3.5 5.3 0 0 3.5 5.4 3.5 5.4 0 0 3.5 5.3 3.5 5.3 0 0 3.5 5.3 3.5 5.3 0 0 3.5 5.4 3.5 5.4 0 0 3.5 5.3 3.5 5.3 0"/><path d="M11 22v17h26V22"/><path d="M19 39v-9h10v9"/></svg></div>
+        <div class="spot-b">
+          <div class="spot-h"><h3>Riverside Market<span class="ja">リバーサイド・マーケット</span></h3><a class="st done" href="#d1202">12/2 夕方</a></div>
+          <p class="what">NZの食材やパン、各国の屋台料理が集まる屋内マーケット。食べ歩きや軽い夕食に。</p>
+          <dl class="spot-m"><div><dt>行き方</dt><dd>徒歩5分</dd></div><div><dt>時間・料金</dt><dd>月〜水 〜18:00／木〜土 〜21:00</dd></div></dl>
+          <p class="lk"><a href="https://www.google.com/search?tbm=isch&amp;q=Riverside%20Market%20Christchurch" target="_blank" rel="noopener">写真を見る</a><a href="https://riverside.nz/" target="_blank" rel="noopener">公式</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Riverside%20Market%2096%20Oxford%20Terrace%20Christchurch" target="_blank" rel="noopener">地図</a><a class="back" href="#days">日程へ戻る</a></p>
+        </div>
+      </article>
+      <article class="spot sched" id="pl-regent">
+        <div class="pic"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 40V21l6-5 6 5v19M17 40V13h14v27M31 40V21l6-5 6 5v19M3 40h42"/><path d="M21 19h6M21 26h6M8 27h6M34 27h6"/></svg></div>
+        <div class="spot-b">
+          <div class="spot-h"><h3>New Regent Street<span class="ja">ニュー・リージェント通り</span></h3><a class="st done" href="#d1202">12/2 夜</a></div>
+          <p class="what">パステル色のスペイン風の建物が並ぶ短い歩行者通り。カフェや雑貨店があり、トラムも通る。</p>
+          <dl class="spot-m"><div><dt>行き方</dt><dd>徒歩圏内</dd></div><div><dt>時間・料金</dt><dd>店により異なる</dd></div></dl>
+          <p class="lk"><a href="https://www.google.com/search?tbm=isch&amp;q=New%20Regent%20Street%20Christchurch" target="_blank" rel="noopener">写真を見る</a><a href="https://en.wikipedia.org/wiki/New_Regent_Street" target="_blank" rel="noopener">公式</a><a href="https://www.google.com/maps/search/?api=1&amp;query=New%20Regent%20Street%20Christchurch" target="_blank" rel="noopener">地図</a><a class="back" href="#days">日程へ戻る</a></p>
+        </div>
+      </article>
+      <article class="spot sched" id="pl-gelato">
+        <div class="pic"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M16 22l8 19 8-19z"/><path d="M15 22a9 9 0 0 1 18 0"/><path d="M20 28l8-2M21 33l6-1.5"/></svg></div>
+        <div class="spot-b">
+          <div class="spot-h"><h3>Rollickin Gelato<span class="ja">ロリッキン・ジェラート</span></h3><a class="st done" href="#d1202">12/2 夜</a></div>
+          <p class="what">New Regent Streetのジェラート店。NZ定番のホーキーポーキー（ハニーコム入りバニラ）を試せる。</p>
+          <dl class="spot-m"><div><dt>行き方</dt><dd>徒歩圏内</dd></div><div><dt>時間・料金</dt><dd>〜22:00ごろ</dd></div></dl>
+          <p class="lk"><a href="https://www.google.com/search?tbm=isch&amp;q=Rollickin%20Gelato%20Christchurch" target="_blank" rel="noopener">写真を見る</a><a href="https://www.rollickin.co.nz/" target="_blank" rel="noopener">公式</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Rollickin%20Gelato%2035%20New%20Regent%20Street%20Christchurch" target="_blank" rel="noopener">地図</a><a class="back" href="#days">日程へ戻る</a></p>
+        </div>
+      </article>
+      <article class="spot sched" id="pl-cathedral">
+        <div class="pic"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 6L7 40h34z"/><path d="M24 6l-8 34M24 6l-3 34M24 6l3 34M24 6l8 34"/><path d="M4 40h40"/></svg></div>
+        <div class="spot-b">
+          <div class="spot-h"><h3>Cardboard Cathedral<span class="ja">紙の大聖堂</span></h3><a class="st done" href="#d1203">12/3 11:15</a></div>
+          <p class="what">2011年の地震後に建てられた仮設の大聖堂。坂茂設計で、紙管を使った三角の建物の中を見学できる。</p>
+          <dl class="spot-m"><div><dt>行き方</dt><dd>会場の目の前</dd></div><div><dt>時間・料金</dt><dd>9:00〜17:00・無料</dd></div></dl>
+          <p class="lk"><a href="https://www.google.com/search?tbm=isch&amp;q=Cardboard%20Cathedral%20Christchurch" target="_blank" rel="noopener">写真を見る</a><a href="https://www.cardboardcathedral.org.nz/" target="_blank" rel="noopener">公式</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Transitional%20Cardboard%20Cathedral%20234%20Hereford%20Street%20Christchurch" target="_blank" rel="noopener">地図</a><a class="back" href="#days">日程へ戻る</a></p>
+        </div>
+      </article>
+      <article class="spot sched" id="pl-cookie">
+        <div class="pic"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="15"/><circle cx="19" cy="19" r="1.8" class="dot"/><circle cx="28" cy="17" r="1.8" class="dot"/><circle cx="30" cy="27" r="1.8" class="dot"/><circle cx="20" cy="29" r="1.8" class="dot"/><circle cx="25" cy="24" r="1.4" class="dot"/></svg></div>
+        <div class="spot-b">
+          <div class="spot-h"><h3>Cookie Time Bakery Shop<span class="ja">クッキータイム直営店</span></h3><a class="st done" href="#d1203">12/3 15:00</a></div>
+          <p class="what">NZの定番クッキー「Cookie Time」の直営店。お土産用の箱や店舗限定の商品を買える。</p>
+          <dl class="spot-m"><div><dt>行き方</dt><dd>タクシー20分</dd></div><div><dt>時間・料金</dt><dd>平日 〜17:00</dd></div></dl>
+          <p class="lk"><a href="https://www.google.com/search?tbm=isch&amp;q=Cookie%20Time%20Bakery%20Shop%20Templeton" target="_blank" rel="noopener">写真を見る</a><a href="https://cookietime.co.nz/about/" target="_blank" rel="noopener">公式</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Cookie%20Time%20Bakery%20Shop%20789%20Main%20South%20Road%20Templeton" target="_blank" rel="noopener">地図</a><a class="back" href="#days">日程へ戻る</a></p>
+        </div>
+      </article>
+  </div>
+  <h3>候補</h3>
+  <div class="spots">
+      <article class="spot cand" id="pl-gallery">
+        <div class="pic"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="7" y="9" width="34" height="28" rx="2"/><path d="M11 33l9-10 6 6 4-4 7 8"/><circle cx="31" cy="17" r="3"/><path d="M18 42h12"/></svg></div>
+        <div class="spot-b">
+          <div class="spot-h"><h3>Christchurch Art Gallery<span class="ja">クライストチャーチ美術館</span></h3><a class="st wait" href="#d1202">候補：12/2 夜 か 12/1 午後</a></div>
+          <p class="what">NZの近現代美術を中心にした市立美術館。ガラス張りの建物が目印。入場無料。</p>
+          <dl class="spot-m"><div><dt>行き方</dt><dd>徒歩15分ほど</dd></div><div><dt>時間・料金</dt><dd>10:00〜17:00（水曜は21:00まで）・無料</dd></div></dl>
+          <p class="lk"><a href="https://www.google.com/search?tbm=isch&amp;q=Christchurch%20Art%20Gallery%20Te%20Puna%20o%20Waiwhetu" target="_blank" rel="noopener">写真を見る</a><a href="https://christchurchartgallery.org.nz/visit/" target="_blank" rel="noopener">公式</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Christchurch%20Art%20Gallery" target="_blank" rel="noopener">地図</a><a class="back" href="#days">日程へ戻る</a></p>
+        </div>
+      </article>
+      <article class="spot cand" id="pl-punting">
+        <div class="pic"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 31h38l-4 5H9z"/><path d="M33 7L24 31"/><circle cx="35.5" cy="14" r="0"/><path d="M6 42c3-2 6-2 9 0s6 2 9 0 6-2 9 0 6 2 9 0"/></svg></div>
+        <div class="spot-b">
+          <div class="spot-h"><h3>Punting on the Avon<span class="ja">エイボン川のパンティング</span></h3><a class="st wait" href="#d1204">候補：12/4 午後</a></div>
+          <p class="what">平底の舟に座り、船頭が竿で漕いで植物園沿いの川を下る。約30分。予約推奨。</p>
+          <dl class="spot-m"><div><dt>行き方</dt><dd>徒歩15分ほど（Antigua Boat Sheds発）</dd></div><div><dt>時間・料金</dt><dd>夏季 9:00ごろ〜18:00ごろ・NZ$45</dd></div></dl>
+          <p class="lk"><a href="https://www.google.com/search?tbm=isch&amp;q=Punting%20on%20the%20Avon%20Christchurch" target="_blank" rel="noopener">写真を見る</a><a href="https://www.newzealand.com/int/plan/business/punting-on-the-avon/" target="_blank" rel="noopener">公式</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Antigua%20Boat%20Sheds%202%20Cambridge%20Terrace%20Christchurch" target="_blank" rel="noopener">地図</a><a class="back" href="#days">日程へ戻る</a></p>
+        </div>
+      </article>
+      <article class="spot cand" id="pl-botanic">
+        <div class="pic"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="16" r="3"/><circle cx="24" cy="9" r="4.5"/><circle cx="31" cy="16" r="4.5"/><circle cx="24" cy="23" r="4.5"/><circle cx="17" cy="16" r="4.5"/><path d="M24 27v14M24 35c-5-1-8-4-8-8 5 0 8 3 8 8"/></svg></div>
+        <div class="spot-b">
+          <div class="spot-h"><h3>Christchurch Botanic Gardens<span class="ja">クライストチャーチ植物園</span></h3><a class="st wait" href="#d1204">候補：12/4 午後</a></div>
+          <p class="what">ハグレー公園の中にある植物園。12月はバラ園が見ごろ。パンティングの乗り場のすぐ近く。</p>
+          <dl class="spot-m"><div><dt>行き方</dt><dd>徒歩15〜20分</dd></div><div><dt>時間・料金</dt><dd>無料（開園時間は公式で確認）</dd></div></dl>
+          <p class="lk"><a href="https://www.google.com/search?tbm=isch&amp;q=Christchurch%20Botanic%20Gardens%20rose%20garden" target="_blank" rel="noopener">写真を見る</a><a href="https://ccc.govt.nz/parks-and-gardens/christchurch-botanic-gardens/visit" target="_blank" rel="noopener">公式</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Christchurch%20Botanic%20Gardens" target="_blank" rel="noopener">地図</a><a class="back" href="#days">日程へ戻る</a></p>
+        </div>
+      </article>
+      <article class="spot cand" id="pl-tram">
+        <div class="pic"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="10" y="12" width="28" height="22" rx="4"/><path d="M10 22h28M19 12v10M29 12v10"/><circle cx="17" cy="38" r="2.5"/><circle cx="31" cy="38" r="2.5"/><path d="M24 12V5M18 5h12"/></svg></div>
+        <div class="spot-b">
+          <div class="spot-h"><h3>Christchurch Tram<span class="ja">クライストチャーチ・トラム</span></h3><a class="st wait" href="#d1201">候補：12/1 午前</a></div>
+          <p class="what">中心部を一周するレトロな路面電車。乗り降り自由で車内解説つき。New Regent Streetや美術館も通る。</p>
+          <dl class="spot-m"><div><dt>行き方</dt><dd>近くの停留所から</dd></div><div><dt>時間・料金</dt><dd>8:30〜18:00（夏季）・NZ$42</dd></div></dl>
+          <p class="lk"><a href="https://www.google.com/search?tbm=isch&amp;q=Christchurch%20Tram" target="_blank" rel="noopener">写真を見る</a><a href="https://www.christchurchnz.com/see-do/activity/christchurch-tram" target="_blank" rel="noopener">公式</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Christchurch%20Tram%20Cathedral%20Junction%20109%20Worcester%20Street" target="_blank" rel="noopener">地図</a><a class="back" href="#days">日程へ戻る</a></p>
+        </div>
+      </article>
+      <article class="spot cand" id="pl-gondola">
+        <div class="pic"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M3 9l42 7"/><path d="M24 12.5V20"/><rect x="13" y="20" width="22" height="18" rx="4"/><path d="M13 28h22M24 20v8"/></svg></div>
+        <div class="spot-b">
+          <div class="spot-h"><h3>Christchurch Gondola<span class="ja">クライストチャーチ・ゴンドラ</span></h3><a class="st wait" href="#d1204">候補：12/4 午後（急ぎ足）</a></div>
+          <p class="what">ポートヒルズの山頂までゴンドラで上がり、市街と港を見渡す。山頂にカフェあり。</p>
+          <dl class="spot-m"><div><dt>行き方</dt><dd>車で15分</dd></div><div><dt>時間・料金</dt><dd>10:00〜17:00・NZ$45</dd></div></dl>
+          <p class="lk"><a href="https://www.google.com/search?tbm=isch&amp;q=Christchurch%20Gondola" target="_blank" rel="noopener">写真を見る</a><a href="https://www.christchurchnz.com/see-do/activity/christchurch-gondola" target="_blank" rel="noopener">公式</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Christchurch%20Gondola%2010%20Bridle%20Path%20Road" target="_blank" rel="noopener">地図</a><a class="back" href="#days">日程へ戻る</a></p>
+        </div>
+      </article>
+  </div>
+  <details class="skipbox">
+    <summary>見送りにした場所（5か所）</summary>
+    <div class="in"><div class="spots">
+      <article class="spot skip" id="pl-hagley">
+        <div class="pic"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="18" r="10"/><path d="M24 28v12M16 40h16M24 33l-5-4M24 31l4-3"/></svg></div>
+        <div class="spot-b">
+          <div class="spot-h"><h3>Hagley Park<span class="ja">ハグレー公園</span></h3><span class="st no">見送り</span></div>
+          <p class="what">市街の西に広がる大きな公園。芝生や並木道を散策できる。</p>
+          <dl class="spot-m"><div><dt>行き方</dt><dd>徒歩15分</dd></div><div><dt>時間・料金</dt><dd>日没21時ごろ</dd></div></dl><p class="why">12/1の予定と重なるため</p>
+          <p class="lk"><a href="https://www.google.com/search?tbm=isch&amp;q=Hagley%20Park%20Christchurch" target="_blank" rel="noopener">写真を見る</a><a href="https://ccc.govt.nz/parks-and-gardens/hagley-park" target="_blank" rel="noopener">公式</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Hagley%20Park%20Christchurch" target="_blank" rel="noopener">地図</a><a class="back" href="#days">日程へ戻る</a></p>
+        </div>
+      </article>
+      <article class="spot skip" id="pl-sumner">
+        <div class="pic"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="34" cy="14" r="5"/><path d="M5 29c4-4 8-4 12 0s8 4 12 0 8-4 12 0M5 37c4-4 8-4 12 0s8 4 12 0 8-4 12 0"/></svg></div>
+        <div class="spot-b">
+          <div class="spot-h"><h3>Sumner Beach<span class="ja">サムナー・ビーチ</span></h3><span class="st no">見送り</span></div>
+          <p class="what">中心部から近い砂浜のビーチ。海辺のカフェや岩場（Cave Rock）を歩ける。</p>
+          <dl class="spot-m"><div><dt>行き方</dt><dd>バス3番で30〜40分</dd></div><div><dt>時間・料金</dt><dd>—</dd></div></dl><p class="why">12/4の閉会式と重なるため</p>
+          <p class="lk"><a href="https://www.google.com/search?tbm=isch&amp;q=Sumner%20Beach%20Christchurch" target="_blank" rel="noopener">写真を見る</a><a href="https://www.christchurchnz.com/visit/things-to-do/get-inspired/best-beaches-in-and-around-christchurch" target="_blank" rel="noopener">公式</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Sumner%20Beach%20Christchurch" target="_blank" rel="noopener">地図</a><a class="back" href="#days">日程へ戻る</a></p>
+        </div>
+      </article>
+      <article class="spot skip" id="pl-lyttelton">
+        <div class="pic"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M7 31h34l-5 8H12z"/><path d="M24 8v23M24 10l11 17H24"/><path d="M4 43c4-2 8-2 12 0s8 2 12 0 8-2 12 0"/></svg></div>
+        <div class="spot-b">
+          <div class="spot-h"><h3>Lyttelton<span class="ja">リトルトン</span></h3><span class="st no">見送り</span></div>
+          <p class="what">丘を越えた先の港町。カフェや古い町並みと港の眺め。</p>
+          <dl class="spot-m"><div><dt>行き方</dt><dd>バス8番で25〜30分</dd></div><div><dt>時間・料金</dt><dd>—</dd></div></dl><p class="why">12/4の閉会式と重なるため</p>
+          <p class="lk"><a href="https://www.google.com/search?tbm=isch&amp;q=Lyttelton%20New%20Zealand%20harbour" target="_blank" rel="noopener">写真を見る</a><a href="https://www.newzealand.com/nz/lyttelton/" target="_blank" rel="noopener">公式</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Lyttelton%20New%20Zealand" target="_blank" rel="noopener">地図</a><a class="back" href="#days">日程へ戻る</a></p>
+        </div>
+      </article>
+      <article class="spot skip" id="pl-akaroa">
+        <div class="pic"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M19 41l2.5-25h5L29 41z"/><path d="M18 16h12M20 16l4-7 4 7"/><path d="M20.5 26h7M20 33h8"/><path d="M8 41h32"/><path d="M12 12l-4-2M36 12l4-2"/></svg></div>
+        <div class="spot-b">
+          <div class="spot-h"><h3>Akaroa<span class="ja">アカロア</span></h3><span class="st no">見送り</span></div>
+          <p class="what">フランス系入植地の面影が残る港町。湾内クルーズでイルカを見られることも。</p>
+          <dl class="spot-m"><div><dt>行き方</dt><dd>シャトルで片道約2時間</dd></div><div><dt>時間・料金</dt><dd>丸1日</dd></div></dl><p class="why">日程が合わないため</p>
+          <p class="lk"><a href="https://www.google.com/search?tbm=isch&amp;q=Akaroa%20New%20Zealand" target="_blank" rel="noopener">写真を見る</a><a href="https://akaroa.com/" target="_blank" rel="noopener">公式</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Akaroa%20New%20Zealand" target="_blank" rel="noopener">地図</a><a class="back" href="#days">日程へ戻る</a></p>
+        </div>
+      </article>
+      <article class="spot skip" id="pl-antarctic">
+        <div class="pic"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 7c-6 0-9 7-9 16s3 17 9 17 9-8 9-17-3-16-9-16z"/><path d="M24 17c-3 0-5 5-5 11s2 9 5 9 5-3 5-9-2-11-5-11z"/><path d="M21 13h.01M27 13h.01M22.5 15.5L24 17l1.5-1.5"/><path d="M19 40l-3 2M29 40l3 2"/></svg></div>
+        <div class="spot-b">
+          <div class="spot-h"><h3>International Antarctic Centre<span class="ja">国際南極センター</span></h3><span class="st no">見送り</span></div>
+          <p class="what">南極の暮らしや研究を体験する施設。雪嵐の体験室、ペンギン、雪上車ライドなど。</p>
+          <dl class="spot-m"><div><dt>行き方</dt><dd>空港の向かい（車15分）</dd></div><div><dt>時間・料金</dt><dd>9:00〜16:30・NZ$74・1.5〜3時間</dd></div></dl><p class="why">空き時間に収まらないため</p>
+          <p class="lk"><a href="https://www.google.com/search?tbm=isch&amp;q=International%20Antarctic%20Centre%20Christchurch" target="_blank" rel="noopener">写真を見る</a><a href="https://iceberg.co.nz/general-admission/" target="_blank" rel="noopener">公式</a><a href="https://www.google.com/maps/search/?api=1&amp;query=International%20Antarctic%20Centre%2038%20Orchard%20Road" target="_blank" rel="noopener">地図</a><a class="back" href="#days">日程へ戻る</a></p>
+        </div>
+      </article>
+    </div></div>
+  </details>
+  </div></details></section>
+
+<section id="flights"><details class="sec">
+  <summary><h2>フライト</h2></summary>
+  <div class="sec-in">
+  <div class="flights">
+    <div class="panel stack" id="fl-out">
+      <h3>往路　11月29日（日）〜30日（月）</h3>
+      <div class="leg">
+        <div class="apt"><b>HND</b><span>22:55</span></div>
+        <div class="via">SQ635</div>
+        <div class="apt end"><b>SIN</b><span>05:20 <small>翌日</small></span></div>
+      </div>
+      <p class="note">羽田T3発。乗り継ぎ3時間40分。</p>
+      <div class="leg">
+        <div class="apt"><b>SIN</b><span>09:00</span></div>
+        <div class="via">SQ295</div>
+        <div class="apt end"><b>CHC</b><span>23:50</span></div>
+      </div>
+      <p class="note">機内持込7kg、受託25kg。</p>
+      <p><a href="#transfer">空港からホテルへ →</a></p>
+      <p><a class="back" href="#days">日程へ戻る</a></p>
+    </div>
+    <div class="panel stack" id="fl-ret">
+      <h3>復路　12月5日（土）</h3>
+      <div class="leg">
+        <div class="apt"><b>CHC</b><span>12:35</span></div>
+        <div class="via">NZ051</div>
+        <div class="apt end"><b>NRT</b><span>20:10</span></div>
+      </div>
+      <p class="note">直行便、成田T1着。受託23kg×1個。</p>
+      <div class="flag">9:15ホテル発、UberX 2台で約20分。<a href="#return">帰国手続き →</a></div>
+      <p><a class="back" href="#days">日程へ戻る</a></p>
+    </div>
+  </div>
+</div></details></section>
+
+<section id="transfer"><details class="sec">
+  <summary><h2>空港からホテルへ</h2></summary>
+  <div class="sec-in">
+  <ol class="flow" id="tr-steps">
+    <li><span class="fn">1</span><b>着陸</b><span class="tm">23:50</span></li>
+    <li><span class="fn">2</span><b>入国・荷物受取</b></li>
+    <li><span class="fn">3</span><b>Door 7 外で全員集合</b></li>
+    <li><span class="fn">4</span><b>UberX 2台を配車</b></li>
+    <li class="goal"><span class="fn">5</span><b>ホテル着</b><span class="tm">0:30〜1:00</span></li>
+  </ol>
+  <div class="scroll"><table class="fit">
+    <thead><tr><th>段階</th><th>内容</th></tr></thead>
+    <tbody>
+      <tr><td>3 集合</td><td>国際線 Door 7 外側の Rideshare Pick-up Zone</td></tr>
+      <tr><td>4 配車</td><td>行き先：ibis Christchurch（107 Hereford Street）</td></tr>
+      <tr><td>4 乗車</td><td>ナンバー・車種・運転手名を確認</td></tr>
+      <tr><td>5 ホテル</td><td>約15〜20分。11/30予約分の深夜チェックイン</td></tr>
+    </tbody>
+  </table></div>
+  <p><a href="#rt-chc">帰国日の空港行き →</a>　<a class="back" href="#days">日程へ戻る</a></p>
+  <div>
+    <details>
+      <summary>出発前の準備（チェックリスト）</summary>
+      <div class="in">
+        <ul class="checks">
+          <li><label for="t-uber"><input type="checkbox" id="t-uber"><span>Uber配車担当2人を決め、アプリ導入・アカウント作成・電話番号認証・カード登録を済ませる</span></label></li>
+          <li><label for="t-cars"><input type="checkbox" id="t-cars"><span>3人＋2人の分け方と、各車のスーツケース数を確認</span></label></li>
+          <li><label for="t-late"><input type="checkbox" id="t-late"><span>ホテルへ11/30予約分の深夜チェックインを連絡し、予約保持を確認</span></label></li>
+        </ul>
+      </div>
+    </details>
+    <details>
+      <summary>分乗・支払い</summary>
+      <div class="in">
+        <div class="scroll"><table class="fit">
+          <thead><tr><th>車</th><th>人数</th><th>配車・決済</th></tr></thead>
+          <tbody>
+            <tr><td>1号車</td><td>3人</td><td>代表者A</td></tr>
+            <tr><td>2号車</td><td>2人</td><td>代表者B</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">UberXは最大4人。荷物が入らなければ荷室の大きい車種に。</p>
+      </div>
+    </details>
+    <details>
+      <summary>料金の目安と、配車できない場合</summary>
+      <div class="in">
+        <div class="scroll"><table class="fit">
+          <thead><tr><th>項目</th><th>目安</th></tr></thead>
+          <tbody>
+            <tr><td>UberX 1台</td><td>約NZ$36・約17分（深夜・需要で変動）</td></tr>
+            <tr><td>2台合計</td><td>約NZ$72</td></tr>
+            <tr><td>空港利用料</td><td>NZ$6／台。見積に含まれるか確認</td></tr>
+            <tr><td>配車の時期</td><td>全員の入国後。必要ならUber Reserve</td></tr>
+            <tr><td>配車できない</td><td>Door 7 付近のタクシー乗り場へ</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </details>
+  </div>
+</div></details></section>
+
+<section id="return"><details class="sec" open>
+  <summary><h2>帰国手続き</h2></summary>
+  <div class="sec-in">
+  <p><a href="#fl-ret">フライト（復路） →</a></p>
+  <div class="panel stack" id="rt-check">
+    <h3>帰国の準備（チェックリスト）</h3>
+    <ul class="checks">
+      <li><label for="t-vjw"><input type="checkbox" id="t-vjw"><span><b>各自：Visit Japan Webに登録</b>（アカウント作成、パスポート情報、帰国便 NZ051）。税関申告のQRコードは帰国前に作って画面を保存。<a href="#rt-vjw">登録手順</a></span></label></li>
+      <li><label for="t-retcar"><input type="checkbox" id="t-retcar"><span>12/5朝の空港行きUberを決める（9:15ホテル発、3人＋2人。配車担当2人、Uber Reserveで予約するか）</span></label></li>
+      <li><label for="t-cutoff"><input type="checkbox" id="t-cutoff"><span>NZ051のチェックイン締切時刻をeチケットで確認する（出発の90分前または120分前）</span></label></li>
+      <li><label for="t-home"><input type="checkbox" id="t-home"><span>各自：成田空港T1から自宅までの経路と最終の電車・バスを調べる（到着ロビーに出るのは21時ごろの見込み）。<a href="#rt-home">帰宅の注意</a></span></label></li>
+    </ul>
+  </div>
+  <div class="panel stack">
+    <dl class="facts" style="margin:0">
+      <div><dt>ホテル発</dt><dd><span class="num">9:15</span><small>遅くとも9:45</small></dd></div>
+      <div><dt>空港着</dt><dd><span class="num">9:35</span></dd></div>
+      <div><dt>チェックイン締切</dt><dd><span class="num">10:35</span><small>90分前なら11:05</small></dd></div>
+    </dl>
+    <div class="tbar" style="--cols:20fr 60fr 90fr 30fr" role="img" aria-label="12月5日の時間配分。9時15分から9時35分は移動、10時35分までチェックイン、12時05分まで保安検査と出国、12時35分まで搭乗。チェックイン締切は10時35分または11時05分。">
+      <div class="ticks"><span style="left:0">9:15</span><span class="minor" style="left:10%">9:35</span><span style="left:40%">10:35</span><span class="minor" style="left:85%">12:05</span><span style="left:100%">12:35</span></div>
+      <div class="segs">
+        <span class="seg s1">移動</span><span class="seg s2">チェック<br>イン</span><span class="seg s3">保安検査・出国・免税店</span><span class="seg s4">搭乗</span>
+        <span class="mk" style="left:40%"></span><span class="mk dash" style="left:55%"></span>
+      </div>
+      <div class="legend"><span style="left:40%">▲締切<br><span class="num">10:35</span></span><span class="lo" style="left:55%">△90分前なら<br><span class="num">11:05</span></span></div>
+    </div>
+    <div class="flag">締切は90分前か120分前か未確認。eチケットで確認。</div>
+  </div>
+
+  <h3 id="rt-before">前日（12/4 金）までに</h3>
+  <div class="scroll"><table class="fit">
+    <thead><tr><th>いつ</th><th>やること</th><th>ポイント</th></tr></thead>
+    <tbody>
+      <tr><td>12/4 12:35〜</td><td>オンラインチェックイン</td><td>Air NZのアプリかウェブ。当日は荷物を預けるだけ</td></tr>
+      <tr><td>12/4 夜</td><td>Visit Japan WebのQRを保存</td><td>買い物が増えたら入力し直す</td></tr>
+      <tr><td>12/4 夜</td><td>荷物の重さを確認</td><td>受託23kg×1個（往路より2kg少ない）</td></tr>
+      <tr><td>12/4 中</td><td>空港行きUberを確認</td><td>担当2人と人数。予約ならUber Reserveで9:15</td></tr>
+    </tbody>
+  </table></div>
+  <p><a class="back" href="#days">日程へ戻る</a></p>
+
+  <h3 id="rt-chc">クライストチャーチ空港で（出国）</h3>
+  <ol class="flow">
+    <li><span class="fn">1</span><b>Uberで空港へ</b><span class="tm">9:15</span></li>
+    <li><span class="fn">2</span><b>チェックイン・荷物預け</b><span class="tm">9:35</span></li>
+    <li><span class="fn">3</span><b>保安検査</b></li>
+    <li><span class="fn">4</span><b>出国審査 eGate</b></li>
+    <li class="goal"><span class="fn">5</span><b>搭乗口</b><span class="tm">12:05</span></li>
+  </ol>
+  <div class="scroll"><table class="fit">
+    <thead><tr><th>段階</th><th>出すもの</th><th>注意</th></tr></thead>
+    <tbody>
+      <tr><td>1 Uber</td><td>—</td><td>2台・約20分。降車は<a href="#transfer">到着時</a>と同じ Door 7</td></tr>
+      <tr><td>2 チェックイン</td><td>パスポート</td><td>1階のAir NZ。液体のお土産とバッテリーの入れ場所を最終確認</td></tr>
+      <tr><td>3 保安検査</td><td>パスポート・搭乗券</td><td>液体は100mL以下を1Lの透明袋に。水筒は空に</td></tr>
+      <tr><td>4 eGate</td><td>IC旅券</td><td>カメラを見て通過。出国カードなし</td></tr>
+      <tr><td>5 搭乗</td><td>搭乗券</td><td>直行便なので検査後に買った液体は持込可</td></tr>
+    </tbody>
+  </table></div>
+  <p><a class="back" href="#days">日程へ戻る</a></p>
+
+  <h3 id="rt-nrt">成田空港 第1ターミナルで（入国）</h3>
+  <ol class="flow">
+    <li><span class="fn">1</span><b>到着・検疫</b><span class="tm">20:10</span></li>
+    <li><span class="fn">2</span><b>入国審査</b></li>
+    <li><span class="fn">3</span><b>荷物受取</b></li>
+    <li class="opt"><span class="fn">4</span><b>動植物検疫</b></li>
+    <li><span class="fn">5</span><b>税関</b></li>
+    <li class="goal"><span class="fn">6</span><b>到着ロビーで解散</b><span class="tm">21:00頃</span></li>
+  </ol>
+  <div class="scroll"><table class="fit">
+    <thead><tr><th>段階</th><th>出すもの</th><th>注意</th></tr></thead>
+    <tbody>
+      <tr><td>1 検疫</td><td>—</td><td>体調が悪ければ申し出る</td></tr>
+      <tr><td>2 入国審査</td><td>パスポート</td><td>顔認証ゲート。事前登録不要</td></tr>
+      <tr><td>4 動植物検疫</td><td>該当品</td><td>肉製品・果物・植物を持つ人だけ（点線の箱）</td></tr>
+      <tr><td>5 税関</td><td>パスポート＋VJWのQR</td><td>電子申告ゲートへ。未登録なら紙の申告書。1人ずつ</td></tr>
+      <tr><td>6 ロビー</td><td>—</td><td>遅延・混雑で22時近くになることも</td></tr>
+    </tbody>
+  </table></div>
+  <p><a class="back" href="#days">日程へ戻る</a></p>
+
+  <div>
+    <details open>
+      <summary>お土産を日本へ持ち込めるか</summary>
+      <div class="in">
+        <div class="scroll">
+          <table>
+            <thead><tr><th>品目</th><th>日本への持ち込み</th><th>注意</th></tr></thead>
+            <tbody>
+              <tr><td>クッキー、チョコレートなどの菓子</td><td>持ち込める</td><td>Cookie Timeのクッキーはこの区分。肉を含む食品は下の行を参照。</td></tr>
+              <tr><td>肉製品<br>（ジャーキー、サラミ、ミートパイなど）</td><td><b>持ち込めない</b></td><td>検査証明書がない肉製品は、真空パック、加熱済み、少量、免税店で買った物でも不可。</td></tr>
+              <tr><td>生の果物・野菜<br>（キウイフルーツなど）</td><td><b>多くは持ち込めない</b></td><td>機内で配られた果物や、空港で買ったカットフルーツも同じ。持っていたら自主廃棄ボックスへ。</td></tr>
+              <tr><td>ローストナッツ、ドライフルーツ、焙煎コーヒー、密封された紅茶・ティーバッグ</td><td>検疫なしで持ち込める</td><td>ドライフルーツは種類によるので、品目を植物防疫所のページで確認。</td></tr>
+              <tr><td>チーズなどの乳製品</td><td>手荷物として持ち帰る分は検疫不要</td><td>約11時間半のフライトと帰宅までの保冷が必要。</td></tr>
+              <tr><td>はちみつ（マヌカハニーなど）</td><td>購入前に動物検疫所の案内を確認</td><td>機内持込では液体扱い。100mLを超える瓶はスーツケースに入れるか、保安検査後の免税店で購入。</td></tr>
+              <tr><td>ワインなどの酒類</td><td>20歳以上、760mLを3本まで免税</td><td>超えた分は申告して納税。割れ物なのでスーツケース内で保護。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="scroll"><table class="fit">
+          <thead><tr><th>項目</th><th>内容</th></tr></thead>
+          <tbody>
+            <tr><td>免税の合計枠</td><td>酒・たばこ・香水以外は購入額の合計20万円まで。同じ品目の合計1万円以下は数えない</td></tr>
+            <tr><td>たばこ</td><td>紙巻200本／加熱式 個装10個／葉巻50本のいずれか</td></tr>
+            <tr><td>靴底の土</td><td>持ち込めない。現地で落としてから荷造り</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </details>
+    <details id="rt-vjw">
+      <summary>Visit Japan Webの登録手順</summary>
+      <div class="in">
+        <ol class="flow">
+          <li><span class="fn">1</span><b>アカウント作成</b></li>
+          <li><span class="fn">2</span><b>パスポート登録</b></li>
+          <li><span class="fn">3</span><b>帰国予定を登録</b><span class="tm">12/5 NZ051</span></li>
+          <li><span class="fn">4</span><b>税関申告に回答</b></li>
+          <li class="goal"><span class="fn">5</span><b>QRを画面保存</b></li>
+        </ol>
+        <div class="scroll"><table class="fit">
+          <thead><tr><th>項目</th><th>内容</th></tr></thead>
+          <tbody>
+            <tr><td>登録するもの</td><td>税関申告だけ。入国審査の登録は不要</td></tr>
+            <tr><td>いつ</td><td>1〜3は出発前、4〜5は帰国前</td></tr>
+            <tr><td>当日</td><td>IC旅券が必要。マスク・サングラスを外して顔写真</td></tr>
+            <tr><td>注意</td><td>公式サイトのみ。料金やカード情報を求めるものは偽物</td></tr>
+          </tbody>
+        </table></div>
+        <div class="links"><a class="btn" href="https://vjw.digital.go.jp/" target="_blank" rel="noopener">Visit Japan Webを開く</a></div>
+        <p><a href="#pack">持ち物・準備 →</a>　<a class="back" href="#days">日程へ戻る</a></p>
+      </div>
+    </details>
+    <details id="rt-home">
+      <summary>成田空港からの帰宅と、出張の精算</summary>
+      <div class="in">
+        <div class="scroll"><table class="fit">
+          <thead><tr><th>項目</th><th>内容</th></tr></thead>
+          <tbody>
+            <tr><td>ロビーに出る</td><td>21:00ごろ（遅延なら22時近く）</td></tr>
+            <tr><td>帰宅経路</td><td>最終の電車・バスを各自確認</td></tr>
+            <tr><td>リュックに</td><td>交通系ICカードと日本円</td></tr>
+            <tr><td>精算</td><td>搭乗券と現地の領収書を精算まで保管</td></tr>
+            <tr><td>荷物トラブル</td><td>税関を出る前に航空会社のカウンターへ</td></tr>
+          </tbody>
+        </table></div>
+        <div class="links">
+          <a class="btn" href="https://www.narita-airport.jp/ja/access/" target="_blank" rel="noopener">成田空港のアクセス案内</a>
+        </div>
+        <p><a class="back" href="#days">日程へ戻る</a></p>
+      </div>
+    </details>
+    <details>
+      <summary>まだ確認できていないこと</summary>
+      <div class="in">
+        <div class="scroll"><table class="fit">
+          <thead><tr><th>項目</th><th>確認方法</th></tr></thead>
+          <tbody>
+            <tr><td>NZ051の締切</td><td>eチケット／Air NZアプリ</td></tr>
+            <tr><td>ホテルのチェックアウト時刻</td><td>予約確認書（9:00出発なので影響小）</td></tr>
+            <tr><td>成田T1の電子申告端末の位置</td><td>当日の案内表示</td></tr>
+            <tr><td>ホテル→空港のUber料金</td><td>アプリの見積（空港利用料NZ$6／台）</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </details>
+  </div>
+</div></details></section>
+
+<section id="stay"><details class="sec">
+  <summary><h2>ホテル・地図</h2></summary>
+  <div class="sec-in">
+  <div class="panel stack" id="hotel">
+    <div>
+      <h3 style="font-size:20px">ibis Christchurch</h3>
+      <p class="note">107 Hereford Street, Christchurch 8011, New Zealand</p>
+    </div>
+    <dl class="facts" style="margin:0">
+      <div><dt>チェックイン</dt><dd><span class="num">11/30</span><small>月曜日</small></dd></div>
+      <div><dt>チェックアウト</dt><dd><span class="num">12/05</span><small>土曜日、5泊</small></dd></div>
+      <div><dt>客室</dt><dd>各自確認<small>客室・予約内容は各自の控えを参照</small></dd></div>
+    </dl>
+    <div class="flag">到着は深夜（12/1 0:30〜1:00頃）。ホテルへ連絡し予約保持を確認。</div>
+    <p><a class="back" href="#days">日程へ戻る</a></p>
+  </div>
+  <ul class="places">
+    <li><div><b>ホテル：ibis Christchurch</b><span class="note">107 Hereford Street, Christchurch</span></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=ibis%20Christchurch%20107%20Hereford%20Street%20Christchurch" target="_blank" rel="noopener noreferrer">Googleマップで開く</a></li>
+    <li id="map-venue"><div><b>学会会場：Rydges Latimer Christchurch</b><span class="note">30 Latimer Square, Christchurch。ラボビジットは館内の Clarendon 室</span><a class="back" href="#days">日程へ戻る</a></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Rydges%20Latimer%20Christchurch%2030%20Latimer%20Square" target="_blank" rel="noopener noreferrer">Googleマップで開く</a></li>
+    <li id="map-tepae"><div><b>バンケット：Te Pae Christchurch</b><span class="note">12/3 19:00–21:00</span><a class="back" href="#days">日程へ戻る</a></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Te%20Pae%20Christchurch%20Convention%20Centre" target="_blank" rel="noopener noreferrer">Googleマップで開く</a></li>
+    <li><div><b>空港：Christchurch International Airport</b></div><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Christchurch%20International%20Airport" target="_blank" rel="noopener noreferrer">Googleマップで開く</a></li>
+  </ul>
+  <div class="links">
+    <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=ibis+Christchurch+107+Hereford+Street&amp;destination=Rydges+Latimer+Christchurch+30+Latimer+Square&amp;travelmode=walking" target="_blank" rel="noopener noreferrer">経路：ホテルから会場（徒歩）</a>
+    <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Christchurch+International+Airport&amp;destination=ibis+Christchurch+107+Hereford+Street" target="_blank" rel="noopener noreferrer">経路：空港からホテル</a>
+  </div>
+</div></details></section>
+
+<section id="apply"><details class="sec">
+  <summary><h2>経費精算</h2></summary>
+  <div class="sec-in">
+  <h3>書類の流れ</h3>
+  <ol class="flow">
+    <li><span class="fn">1</span><b>搭乗券を保管</b><span class="tm">搭乗時</span></li>
+    <li><span class="fn">2</span><b>会場の写真・名札を撮る</b><span class="tm">現地</span></li>
+    <li><span class="fn">3</span><b>Uberの領収書を保存</b><span class="tm">乗車後</span></li>
+    <li class="goal"><span class="fn">4</span><b>出張報告に添付して提出</b><span class="tm">帰国後</span></li>
+  </ol>
+  <div class="scroll"><table class="fit stack-t">
+    <thead><tr><th>書類</th><th>誰が</th><th>ないときの代わり</th></tr></thead>
+    <tbody>
+      <tr><td>搭乗券の半券<br>SQ635・SQ295・NZ051</td><td data-l="誰が">各自</td><td data-l="ないときの代わり">搭乗が分かる画面のPDFか搭乗証明書。なければパスポートの日付印ページの写し。紛失時は申立書</td></tr>
+      <tr><td>出張を証明する資料<br>会場の写真・名札・配布資料の表紙</td><td data-l="誰が">各自</td><td data-l="ないときの代わり">資料がない打合せは先方とのメール。それも難しければ備考欄に記載</td></tr>
+      <tr><td>Uberの領収書<br>空港↔ホテルのみ</td><td data-l="誰が">配車した2人</td><td data-l="ないときの代わり">経路と距離はUberの領収書メールに載る</td></tr>
+      <tr><td>ホテルの領収書</td><td data-l="誰が">三浦・高木先生</td><td data-l="ないときの代わり"><span class="st done">取得済み</span></td></tr>
+    </tbody>
+  </table></div>
+  <h3 id="money">お金の流れ</h3>
+  <div class="scroll"><table class="fit stack-t money-t">
+    <thead><tr><th>人</th><th>先生への振込</th><th>精算で申請するもの</th><th>振込先・備考欄</th></tr></thead>
+    <tbody>
+      <tr><td>三浦</td><td data-l="先生への振込">なし</td><td data-l="精算で申請">宿泊費<br>三浦・阿部・山口の3部屋分</td><td data-l="振込先・備考欄">三浦の口座。備考欄に「領収書の金額から自己負担分を引いた額を三浦の口座へ」</td></tr>
+      <tr><td>阿部・山口</td><td data-l="先生への振込">自己負担分</td><td data-l="精算で申請">航空費<br>宿泊費は三浦の精算に含まれる</td><td data-l="振込先・備考欄">高木先生の口座。「航空費から自己負担分を引いた額を高木先生の口座へ」</td></tr>
+      <tr><td>大石</td><td data-l="先生への振込">自己負担分</td><td data-l="精算で申請">航空費・宿泊費</td><td data-l="振込先・備考欄">高木先生の口座（航空費は自己負担分を引いた額）</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">各自の自己負担分の金額は、高木先生からの連絡で確認してください。</p>
+  <div>
+    <details>
+      <summary>申請（完了）</summary>
+      <div class="in">
+        <ol class="flow">
+          <li class="done"><span class="fn">1</span><b>フライト資料</b><span class="tm">完了</span></li>
+          <li class="done"><span class="fn">2</span><b>料金内訳</b><span class="tm">完了</span></li>
+          <li class="done"><span class="fn">3</span><b>航空券の領収書</b><span class="tm">完了</span></li>
+          <li class="done"><span class="fn">4</span><b>根拠書類</b><span class="tm">完了</span></li>
+          <li class="done"><span class="fn">5</span><b>輸出管理</b><span class="tm">完了</span></li>
+          <li class="done"><span class="fn">6</span><b>申請を提出</b><span class="tm">完了</span></li>
+        </ol>
+      </div>
+    </details>
+    <details>
+      <summary>チェックリスト「申請」欄の転記</summary>
+      <div class="in">
+        <div class="scroll">
+          <table>
+            <thead><tr><th>項目</th><th>必要書類・確認内容（原文）</th><th>対象</th></tr></thead>
+            <tbody>
+              <tr><td>フライトスケジュール</td><td>※1</td><td>共通</td></tr>
+              <tr><td>航空機<br>パッケージツアー</td><td><ul><li>航空賃、空港使用料、燃料税等の内訳が記載されている資料（eチケット、見積書、メール等）</li><li>領収書※2（金額の内訳のわかるものを添付願います）<br>※パッケージツアー利用の場合</li></ul></td><td>共通</td></tr>
+              <tr><td>出張の根拠となる書類</td><td>用務の内容、日程、時間、場所、相手先が記載されている資料等</td><td>共通</td></tr>
+              <tr><td>輸出管理に係る事前確認</td><td>輸出管理に係る事前確認を行い、以下２点いずれかで対応してください。<ul><li>輸管確認完了メール（輸出管理マネージャーから受信した確認完了のメール）</li><li>備考（出張者）欄に「安全保障輸出管理事前確認済」と入力</li></ul></td><td>共通</td></tr>
+              <tr><td>旅費請求書</td><td>学外者の旅費請求書について</td><td>学外者</td></tr>
+              <tr><td>委任状</td><td>委任状（旅費の受け取りを本人以外の者に依頼する場合）</td><td>学外者</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+  </div>
+  <p><a class="back" href="#days">日程へ戻る</a></p>
+  </div></details></section>
+
+<section id="pack"><details class="sec">
+  <summary><h2>持ち物・準備</h2></summary>
+  <div class="sec-in">
+  <div class="bar">
+    <label class="sw" for="s-pack"><input type="checkbox" role="switch" id="s-pack"><span>未準備だけ表示</span></label>
+    <button class="btn" type="button" id="resetPack">チェックをすべて外す</button>
+  </div>
+  <div class="pack" id="packList"></div>
+  <div>
+    <details>
+      <summary>ニュージーランド向けの荷造りメモ</summary>
+      <div class="in">
+        <div class="scroll"><table class="fit">
+          <thead><tr><th>テーマ</th><th>ポイント</th></tr></thead>
+          <tbody>
+            <tr><td>服装</td><td>初夏でも重ね着。長袖・薄手フリース・防風の上着。直前の予報で調整</td></tr>
+            <tr><td>下着・靴下</td><td>4セット＋洗濯でも可</td></tr>
+            <tr><td>紫外線</td><td>日焼け止めはSPF30以上。帽子・サングラスも</td></tr>
+            <tr><td>変換プラグ</td><td>NZはType I（日本の店ではOタイプ）</td></tr>
+            <tr><td>電源</td><td>230〜240V。充電器は「INPUT 100–240V」を確認。100V専用品は不可</td></tr>
+            <tr><td>飲み物・食品</td><td>空のボトル＋現地購入。食品はMPIの条件を確認しNZTDで申告</td></tr>
+            <tr><td>靴・屋外用品</td><td>土・種を落とす。迷ったら申告</td></tr>
+            <tr><td>薬</td><td>解熱剤・下痢止め・常用薬。成分ごとに持込条件を確認。処方薬は元の包装＋処方箋の写し</td></tr>
+            <tr><td>機内の液体</td><td>各100mL以下、合計1Lの透明袋。大きい容器はスーツケースへ</td></tr>
+            <tr><td>バッテリー</td><td>各100Wh以下・最大2個。リュックへ。SQは機内使用不可。NZ航空も確認</td></tr>
+            <tr><td>NZeTA・NZTD</td><td>対象・手続きは各自確認</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </details>
+  </div>
+</div></details></section>
+
+</main>
+
+
+
+<script>
+(function(){
+  var days=[
+    {id:'d1129',date:'11/29',wd:'日',title:'日本を出発',ev:[['22:55','羽田空港から出発','シンガポール航空 SQ635、羽田 T3。搭乗券は精算用に保管',0,['#fl-out','フライト']]]},
+    {id:'d1130',date:'11/30',wd:'月',title:'クライストチャーチ到着',ev:[['05:20','シンガポール着','チャンギ空港で乗り継ぎ（3時間40分）',0,['#fl-out','フライト']],['09:00','シンガポール発','SQ295でクライストチャーチへ。搭乗券を保管',0,['#fl-out','フライト']],['23:50','クライストチャーチ空港着','全員集合後、Door 7 からUberX 2台でホテルへ（3人＋2人）。配車担当は領収書を保存',0,['#transfer','空港移動']]]},
+    {id:'d1201',date:'12/01',wd:'火',title:'ラボビジット・Welcome Reception',ev:[['0:30〜1:00頃','空港からホテルへ','時刻は目安。UberX 2台、11/30予約分の深夜チェックイン',0,['#transfer','空港移動']],['8:30〜','受付で名札を受け取る','名札と会場の写真を撮っておく（精算用）',0,['#apply','経費精算']],['時間未登録','ICCE事前イベント（ワークショップ）','参加セッションは未確認'],['12:20–13:20','昼食','会場で提供'],['15:00〜','ラボビジット：Mitrovic先生（カンタベリー大学）','Rydges Latimer の Clarendon 室。高木先生＋大石・阿部・三浦・山口',3,['#map-venue','地図']],['19:00–21:00','Welcome Reception','参加費に含まれる。会場は未発表']]},
+    {id:'d1202',date:'12/02',wd:'水',title:'本会議 1日目',ev:[['14:55–15:10','山口さん 発表','C1 Session C、Savoy 2（セッション 14:30–15:30）',1,['#t-yamaguchi','発表']],['15:30〜17:30','Riverside Market','ホテルから徒歩約5分。水曜は18:00まで',2,['#pl-riverside','観光']],['夜','New Regent Street と Rollickin Gelato','徒歩圏内。ジェラート店は22:00ごろまで',2,['#pl-regent','観光']]]},
+    {id:'d1203',date:'12/03',wd:'木',title:'本会議 2日目',ev:[['10:30–10:45','三浦さん 口頭発表','C1 Session N、Windsor（セッション 10:05–11:15）',1,['#t-miura','発表']],['11:15〜12:15','Cardboard Cathedral','会場前のLatimer Square南端',2,['#pl-cathedral','観光']],['12:25–13:25','昼食','会場で提供'],['13:25–14:55','阿部さん ポスターセッション','Savoy 2＋Savoy East＋Windsor',1,['#t-abe','発表']],['15:00〜17:00','Cookie Time Bakery Shop でお土産','タクシー片道約20分。17:00閉店',2,['#pl-cookie','観光']],['19:00–21:00','バンケット','Te Pae Christchurch。チケットあり',0,['#map-tepae','地図']]]},
+    {id:'d1204',date:'12/04',wd:'金',title:'本会議 最終日',ev:[['11:30–11:45','江添さん 発表','C1 Session J、Savoy 2（セッション 11:05–12:15）',1,['#t-ezoe','発表']],['12:00–12:15','大石さん 発表','C1 Session J、Savoy 2（セッション 11:05–12:15）',1,['#t-oishi','発表']],['12:15–13:15','昼食','会場で提供'],['12:35以降','NZ051 オンラインチェックイン','出発24時間前から。Air NZのアプリかウェブで',0,['#rt-before','帰国手続き']],['16:10–17:00','閉会式','Savoy Ballroom'],['夜','荷造りと帰国準備','受託手荷物は23kgまで。Visit Japan Webの税関申告QRコードを保存',0,['#rt-before','帰国手続き']]]},
+    {id:'d1205',date:'12/05',wd:'土',title:'日本へ帰国',ev:[['9:00','ホテルチェックアウト','ロビーに集合',0,['#hotel','ホテル']],['9:15','UberX 2台で空港へ','3人＋2人、約20分。遅くとも9:45に出発。配車担当は領収書を保存',0,['#rt-chc','帰国手続き']],['9:35ごろ','空港着、チェックイン・荷物預け','締切は出発の90分前または120分前。eチケットで確認',0,['#rt-chc','帰国手続き']],['10:30ごろ','保安検査、出国審査','eGateを利用。そのあと免税店と搭乗口へ',0,['#rt-chc','帰国手続き']],['12:05ごろ','搭乗開始','出発の約30分前',0,['#rt-chc','帰国手続き']],['12:35','クライストチャーチ空港発','ニュージーランド航空 NZ051、直行便、約11時間35分。搭乗券を保管',0,['#fl-ret','フライト']],['20:10','成田空港 T1 到着','日本時間。検疫、入国審査、荷物受取、税関の順',0,['#rt-nrt','帰国手続き']],['21:00ごろ','到着ロビーで解散','時刻は見込み。各自帰宅',0,['#rt-home','帰国手続き']]]}
+  ];
+  var pack=[
+    {t:'スーツケース（預け入れ）',g:[
+      {t:'衣類・学会用',i:['パジャマ・部屋着','着替え（半袖＋長袖）','発表用の服・ベルト','下着・靴下（6〜7日分）','フリース・防風の上着','速乾タオル（1〜2枚）']},
+      {t:'電源・日用品',i:['変換プラグ（Oタイプ）','洗面用具','日焼け止め','ウエットティッシュ・ゴミ袋','洗剤・洗濯袋（洗濯する人）','ショルダーバッグ（現地用）','ばんそうこう・消毒液','足用ケア用品（任意）','手袋（任意）']}
+    ]},
+    {t:'リュック（機内持込）',g:[
+      {t:'貴重品・書類',i:['パスポート・航空券・ホテル控え（オフライン保存）','NZeTA・NZTDの控え','財布・カード・少額のNZドル','海外旅行保険の控え']},
+      {t:'学会・通信',i:['PC・充電器・スマホ・ケーブル','HDMI変換ケーブル','USBメモリ（スライドのバックアップ）','モバイルバッテリー（預け入れ不可）','SIMピン（必要な人）','アプリ：Uber・地図・換算（設定済み）','スマホショルダー']},
+      {t:'薬・機内・外出',i:['常備薬（元の箱ごと）','処方箋の写し（処方薬がある人）','消毒・ティッシュ','マスク・リップ','ネックピロー・アイマスク・スリッパ','折りたたみ傘','帽子・サングラス','空のボトル','着替え1セット']}
+    ]},
+    {t:'その他の準備',g:[
+      {t:'出発までに',i:['パスポートの有効期限','NZeTA・入国要件','予約情報をオフライン保存','ホテルに深夜到着を連絡','発表日時・会場を確認','発表資料とバックアップ','帰国日の空港移動',{t:'Visit Japan Web登録',h:'#rt-vjw',l:'手順'},{t:'成田からの帰宅経路',h:'#rt-home',l:'注意'},'SIM／eSIMを契約','海外旅行保険に加入','ラボビジット用に研究紹介を1〜2分でできるようにする']}
+    ]}
+  ];
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+
+  /* days */
+  var list=document.getElementById('dayList');
+  days.forEach(function(d){
+    var a=el('article','day');a.id=d.id;a.dataset.d=d.date;
+    var left=el('div');var dt=el('span','day-date',d.date);dt.appendChild(el('small',null,d.wd));left.appendChild(dt);
+    var body=el('div','day-body');body.appendChild(el('h3',null,d.title));
+    var evs=el('div','events');
+    d.ev.forEach(function(e){
+      var r=el('div','ev'+(e[3]===1||e[3]===3?' talk':e[3]===2?' trip':''));
+      r.appendChild(el('time',null,e[0]));var ttl=el('b',null,e[1]);if(e[3]===2||e[3]===3){ttl.appendChild(document.createTextNode(' '));ttl.appendChild(el('span','st wait',e[3]===2?'候補':'時刻未確定'))}r.appendChild(ttl);var pp=el('p',null,e[2]);if(e[4]){var ga=el('a','go',e[4][1]+' →');ga.href=e[4][0];pp.appendChild(ga)}r.appendChild(pp);
+      evs.appendChild(r);
+    });
+    body.appendChild(evs);a.appendChild(left);a.appendChild(body);list.appendChild(a);
+  });
+
+  /* packing list */
+  var pl=document.getElementById('packList');
+  pack.forEach(function(col,ci){
+    var c=el('div');c.appendChild(el('h3',null,col.t));
+    col.g.forEach(function(g,gi){
+      var grp=el('div','grp');grp.appendChild(el('h4',null,g.t));
+      var ul=el('ul','checks');
+      g.i.forEach(function(text,ii){
+        var id='p-'+ci+'-'+gi+'-'+ii;
+        var li=el('li'),lab=el('label'),inp=el('input');
+        lab.htmlFor=id;inp.type='checkbox';inp.id=id;
+        var o=typeof text==='string'?{t:text}:text,sp=el('span',null,o.t);if(o.h){var ga=el('a','go',o.l+' →');ga.href=o.h;sp.appendChild(ga)}lab.appendChild(inp);lab.appendChild(sp);li.appendChild(lab);ul.appendChild(li);
+      });
+      grp.appendChild(ul);c.appendChild(grp);
+    });
+    pl.appendChild(c);
+  });
+
+  /* remembered checks (this browser only) */
+  var KEY='icce2026-checks',state={};
+  try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){state={}}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+  var boxes=[].slice.call(document.querySelectorAll('.checks input'));
+  function recount(){
+    var pb=boxes.filter(function(b){return b.id.indexOf('p-')===0});
+    var ps=document.getElementById('packSum');if(ps)ps.textContent='準備済み '+pb.filter(function(b){return b.checked}).length+'/'+pb.length;
+  }
+  boxes.forEach(function(b){
+    if(state[b.id])b.checked=true;
+    b.addEventListener('change',function(){if(b.checked)state[b.id]=1;else delete state[b.id];save();recount()});
+  });
+  recount();
+  document.getElementById('resetPack').addEventListener('click',function(){
+    boxes.forEach(function(b){if(b.id.indexOf('p-')===0){b.checked=false;delete state[b.id]}});save();recount();
+  });
+
+  /* filter switches */
+  [['s-talks','dayList','talks-only'],['s-pack','packList','hide-done']].forEach(function(s){
+    var sw=document.getElementById(s[0]),tg=document.getElementById(s[1]);
+    function ap(){tg.classList.toggle(s[2],sw.checked)}
+    if(state[s[0]])sw.checked=true;ap();
+    sw.addEventListener('change',function(){if(sw.checked)state[s[0]]=1;else delete state[s[0]];save();ap()});
+  });
+
+  /* open and close sections; remembered per browser */
+  var secs=[].slice.call(document.querySelectorAll('details.sec')),allBtn=document.getElementById('toggleAll');
+  function allOpen(){return secs.every(function(d){return d.open})}
+  function allLabel(){allBtn.textContent=allOpen()?'すべて閉じる':'すべて開く'}
+  secs.forEach(function(d){
+    var k='o-'+d.parentNode.id;
+    if(k in state)d.open=!!state[k];
+    d.addEventListener('toggle',function(){state[k]=d.open?1:0;save();allLabel()});
+  });
+  allLabel();
+  allBtn.addEventListener('click',function(){var o=!allOpen();secs.forEach(function(d){d.open=o})});
+  /* jumps: open collapsed parents, scroll, flash; back links return to the day you came from */
+  var lastDay=null,reduce=false;
+  try{reduce=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+  function dayLabel(id){var d=document.getElementById(id);return d?d.dataset.d.replace(/^0/,'').replace('/0','/'):''}
+  /* every back link reads "日程へ戻る"; only the one at the place you jumped to points to the day you came from */
+  function updateBacks(t){
+    var all=[].slice.call(document.querySelectorAll('a.back')),mine=null;
+    if(t&&lastDay){
+      mine=all.filter(function(b){return t.contains(b)})[0]||all.filter(function(b){return t.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING})[0]||null;
+    }
+    all.forEach(function(b){
+      if(b===mine){b.href='#'+lastDay;b.textContent='← '+dayLabel(lastDay)+'の予定へ戻る'}
+      else{b.href='#days';b.textContent='← 日程へ戻る'}
+    });
+  }
+  function reveal(t,flash){
+    var n=t;
+    while(n){if(n.tagName==='DETAILS')n.open=true;n=n.parentElement}
+    requestAnimationFrame(function(){
+      t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+      if(flash){t.classList.remove('hit');void t.offsetWidth;t.classList.add('hit');setTimeout(function(){t.classList.remove('hit')},2300)}
+    });
+    try{history.replaceState(null,'','#'+t.id)}catch(e){}
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null;if(!a)return;
+    var t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;
+    e.preventDefault();
+    var day=a.closest('#dayList .day');
+    if(day)lastDay=day.id;
+    else if(a.closest('.nav,.strip'))lastDay=null;
+    updateBacks(a.classList.contains('back')?null:t);
+    reveal(t,!a.closest('.nav'));
+  });
+  updateBacks();
+  if(location.hash){var t0=document.getElementById(location.hash.slice(1));if(t0)reveal(t0,true)}
+
+  /* today, countdown, two clocks */
+  function parts(tz,now){
+    var o={};
+    new Intl.DateTimeFormat('en-GB',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(now).forEach(function(p){o[p.type]=p.value});
+    return o;
+  }
+  function tick(){
+    try{
+      var now=new Date(),jp=parts('Asia/Tokyo',now),nz=parts('Pacific/Auckland',now);
+      var jpKey=jp.month+'/'+jp.day,nzKey=nz.month+'/'+nz.day;
+      var todayKey=(jp.year==='2026'&&jpKey==='11/29')?jpKey:(nz.year==='2026'?nzKey:'');
+      [].forEach.call(document.querySelectorAll('[data-d]'),function(n){n.classList.toggle('today',n.dataset.d===todayKey)});
+      var cd=document.getElementById('countdown');if(!cd)return;
+      var left=Math.round((Date.UTC(2026,10,29)-Date.UTC(+jp.year,+jp.month-1,+jp.day))/864e5);
+      if(left>0){cd.textContent='出発まであと'+left+'日。';cd.hidden=false}
+      else if(left===0){cd.textContent='今日出発です。';cd.hidden=false}
+      else{cd.hidden=true}
+      document.getElementById('clock').textContent='いまクライストチャーチは '+nz.month+'/'+nz.day+' '+nz.hour+':'+nz.minute+'、日本は '+jp.month+'/'+jp.day+' '+jp.hour+':'+jp.minute+'。色付きの3日間が本会議です。';
+    }catch(e){}
+  }
+  tick();setInterval(tick,30000);
+
+})();
+</script>
+
+</body></html>
