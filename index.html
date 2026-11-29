@@ -987,6 +987,7 @@ footer .wrap{display:grid;gap:6px}
   <p class="note">カードをタップすると、相手に見せられる大きな文字で表示されます。</p>
   <div class="ph-tabs" id="phTabs" role="tablist" aria-label="シーン切替"></div>
   <div class="ph-list" id="phList"></div>
+  <p><a class="back" href="#days">← 日程へ戻る</a></p>
 </div></details></section>
 
 </main>
@@ -1009,12 +1010,12 @@ footer .wrap{display:grid;gap:6px}
 (function(){
   var days=[
     {id:'d1129',date:'11/29',wd:'日',title:'日本を出発',ev:[['22:55','羽田空港から出発','シンガポール航空 SQ635、羽田 T3。搭乗券は精算用に保管',0,['#fl-out','フライト']]]},
-    {id:'d1130',date:'11/30',wd:'月',title:'クライストチャーチ到着',ev:[['05:20','シンガポール着','チャンギ空港で乗り継ぎ（3時間40分）',0,['#fl-out','フライト']],['09:00','シンガポール発','SQ295でクライストチャーチへ。搭乗券を保管',0,['#fl-out','フライト']],['23:50','クライストチャーチ空港着','税関・荷物受取後、Door 7 外のスーパーシャトル乗り場へ。Super Shuttle（相乗り・5名・予約済み）でホテルへ',0,['#transfer','空港移動']]]},
-    {id:'d1201',date:'12/01',wd:'火',title:'ラボビジット・Welcome Reception',ev:[['0:30〜1:00頃','空港からホテルへ','時刻は目安（予約到着予定 0:20）。Super Shuttle（予約番号 9985405）、11/30予約分の深夜チェックイン',0,['#transfer','空港移動']],['8:30〜','受付で名札を受け取る','名札と会場の写真を撮っておく（精算用）',0,['#apply','経費精算']],['時間未登録','ICCE事前イベント（ワークショップ）','参加セッションは未確認'],['12:20–13:20','昼食','会場で提供'],['15:00〜','ラボビジット：Mitrovic先生（カンタベリー大学）','Rydges Latimer の Clarendon 室。高木先生＋大石・阿部・三浦・山口',3,['#map-venue','地図']],['19:00–21:00','Welcome Reception','参加費に含まれる。会場は未発表']]},
-    {id:'d1202',date:'12/02',wd:'水',title:'本会議 1日目',ev:[['14:55–15:10','山口さん 発表','C1 Session C、Savoy 2（セッション 14:30–15:30）',1,['#t-yamaguchi','発表']],['15:30〜17:30','Riverside Market','ホテルから徒歩約5分。水曜は18:00まで',2,['#pl-riverside','観光']],['夜','New Regent Street と Rollickin Gelato','徒歩圏内。ジェラート店は22:00ごろまで',2,['#pl-regent','観光']]]},
-    {id:'d1203',date:'12/03',wd:'木',title:'本会議 2日目',ev:[['10:30–10:45','三浦さん 口頭発表','C1 Session N、Windsor（セッション 10:05–11:15）',1,['#t-miura','発表']],['11:15〜12:15','Cardboard Cathedral','会場前のLatimer Square南端',2,['#pl-cathedral','観光']],['12:25–13:25','昼食','会場で提供'],['13:25–14:55','阿部さん ポスターセッション','Savoy 2＋Savoy East＋Windsor',1,['#t-abe','発表']],['15:00〜17:00','Cookie Time Bakery Shop でお土産','タクシー片道約20分。17:00閉店',2,['#pl-cookie','観光']],['19:00–21:00','バンケット','Te Pae Christchurch。チケットあり',0,['#map-tepae','地図']]]},
-    {id:'d1204',date:'12/04',wd:'金',title:'本会議 最終日',ev:[['11:30–11:45','江添さん 発表','C1 Session J、Savoy 2（セッション 11:05–12:15）',1,['#t-ezoe','発表']],['12:00–12:15','大石さん 発表','C1 Session J、Savoy 2（セッション 11:05–12:15）',1,['#t-oishi','発表']],['12:15–13:15','昼食','会場で提供'],['12:35以降','NZ051 オンラインチェックイン','出発24時間前から。Air NZのアプリかウェブで',0,['#rt-before','帰国手続き']],['16:10–17:00','閉会式','Savoy Ballroom'],['夜','荷造りと帰国準備','受託手荷物は23kgまで。Visit Japan Webの税関申告QRコードを保存',0,['#rt-before','帰国手続き']]]},
-    {id:'d1205',date:'12/05',wd:'土',title:'日本へ帰国',ev:[['9:00','ホテルチェックアウト','ロビーに集合',0,['#hotel','ホテル']],['9:15','UberX 2台で空港へ','3人＋2人、約20分。遅くとも9:45に出発。配車担当は領収書を保存',0,['#rt-chc','帰国手続き']],['9:35ごろ','空港着、チェックイン・荷物預け','締切は出発の90分前または120分前。eチケットで確認',0,['#rt-chc','帰国手続き']],['10:30ごろ','保安検査、出国審査','eGateを利用。そのあと免税店と搭乗口へ',0,['#rt-chc','帰国手続き']],['12:05ごろ','搭乗開始','出発の約30分前',0,['#rt-chc','帰国手続き']],['12:35','クライストチャーチ空港発','ニュージーランド航空 NZ051、直行便、約11時間35分。搭乗券を保管',0,['#fl-ret','フライト']],['20:10','成田空港 T1 到着','日本時間。検疫、入国審査、荷物受取、税関の順',0,['#rt-nrt','帰国手続き']],['21:00ごろ','到着ロビーで解散','時刻は見込み。各自帰宅',0,['#rt-home','帰国手続き']]]}
+    {id:'d1130',date:'11/30',wd:'月',title:'クライストチャーチ到着',ev:[['05:20','シンガポール着','チャンギ空港で乗り継ぎ（3時間40分）',0,['#fl-out','フライト'],'airport-in'],['09:00','シンガポール発','SQ295でクライストチャーチへ。搭乗券を保管',0,['#fl-out','フライト']],['23:50','クライストチャーチ空港着','税関・荷物受取後、Door 7 外のスーパーシャトル乗り場へ。Super Shuttle（相乗り・5名・予約済み）でホテルへ',0,['#transfer','空港移動'],'airport-in']]},
+    {id:'d1201',date:'12/01',wd:'火',title:'ラボビジット・Welcome Reception',ev:[['0:30〜1:00頃','空港からホテルへ','時刻は目安（予約到着予定 0:20）。Super Shuttle（予約番号 9985405）、11/30予約分の深夜チェックイン',0,['#transfer','空港移動'],'hotel'],['8:30〜','受付で名札を受け取る','名札と会場の写真を撮っておく（精算用）',0,['#apply','経費精算'],'conf'],['時間未登録','ICCE事前イベント（ワークショップ）','参加セッションは未確認'],['12:20–13:20','昼食','会場で提供'],['15:00〜','ラボビジット：Mitrovic先生（カンタベリー大学）','Rydges Latimer の Clarendon 室。高木先生＋大石・阿部・三浦・山口',3,['#map-venue','地図'],'conf'],['19:00–21:00','Welcome Reception','参加費に含まれる。会場は未発表',0,null,'conf']]},
+    {id:'d1202',date:'12/02',wd:'水',title:'本会議 1日目',ev:[['14:55–15:10','山口さん 発表','C1 Session C、Savoy 2（セッション 14:30–15:30）',1,['#t-yamaguchi','発表'],'conf'],['15:30〜17:30','Riverside Market','ホテルから徒歩約5分。水曜は18:00まで',2,['#pl-riverside','観光'],'dining'],['夜','New Regent Street と Rollickin Gelato','徒歩圏内。ジェラート店は22:00ごろまで',2,['#pl-regent','観光'],'dining']]},
+    {id:'d1203',date:'12/03',wd:'木',title:'本会議 2日目',ev:[['10:30–10:45','三浦さん 口頭発表','C1 Session N、Windsor（セッション 10:05–11:15）',1,['#t-miura','発表'],'conf'],['11:15〜12:15','Cardboard Cathedral','会場前のLatimer Square南端',2,['#pl-cathedral','観光']],['12:25–13:25','昼食','会場で提供'],['13:25–14:55','阿部さん ポスターセッション','Savoy 2＋Savoy East＋Windsor',1,['#t-abe','発表'],'conf'],['15:00〜17:00','Cookie Time Bakery Shop でお土産','タクシー片道約20分。17:00閉店',2,['#pl-cookie','観光'],'dining'],['19:00–21:00','バンケット','Te Pae Christchurch。チケットあり',0,['#map-tepae','地図'],'conf']]},
+    {id:'d1204',date:'12/04',wd:'金',title:'本会議 最終日',ev:[['11:30–11:45','江添さん 発表','C1 Session J、Savoy 2（セッション 11:05–12:15）',1,['#t-ezoe','発表'],'conf'],['12:00–12:15','大石さん 発表','C1 Session J、Savoy 2（セッション 11:05–12:15）',1,['#t-oishi','発表'],'conf'],['12:15–13:15','昼食','会場で提供'],['12:35以降','NZ051 オンラインチェックイン','出発24時間前から。Air NZのアプリかウェブで',0,['#rt-before','帰国手続き']],['16:10–17:00','閉会式','Savoy Ballroom'],['夜','荷造りと帰国準備','受託手荷物は23kgまで。Visit Japan Webの税関申告QRコードを保存',0,['#rt-before','帰国手続き']]]},
+    {id:'d1205',date:'12/05',wd:'土',title:'日本へ帰国',ev:[['9:00','ホテルチェックアウト','ロビーに集合',0,['#hotel','ホテル'],'hotel'],['9:15','UberX 2台で空港へ','3人＋2人、約20分。遅くとも9:45に出発。配車担当は領収書を保存',0,['#rt-chc','帰国手続き'],'dining'],['9:35ごろ','空港着、チェックイン・荷物預け','締切は出発の90分前または120分前。eチケットで確認',0,['#rt-chc','帰国手続き'],'airport-out'],['10:30ごろ','保安検査、出国審査','eGateを利用。そのあと免税店と搭乗口へ',0,['#rt-chc','帰国手続き'],'airport-out'],['12:05ごろ','搭乗開始','出発の約30分前',0,['#rt-chc','帰国手続き']],['12:35','クライストチャーチ空港発','ニュージーランド航空 NZ051、直行便、約11時間35分。搭乗券を保管',0,['#fl-ret','フライト']],['20:10','成田空港 T1 到着','日本時間。検疫、入国審査、荷物受取、税関の順',0,['#rt-nrt','帰国手続き']],['21:00ごろ','到着ロビーで解散','時刻は見込み。各自帰宅',0,['#rt-home','帰国手続き']]]}
   ];
   var pack=[
     {t:'スーツケース（預け入れ）',g:[
@@ -1041,7 +1042,7 @@ footer .wrap{display:grid;gap:6px}
     var evs=el('div','events');
     d.ev.forEach(function(e){
       var r=el('div','ev'+(e[3]===1||e[3]===3?' talk':e[3]===2?' trip':''));
-      r.appendChild(el('time',null,e[0]));var ttl=el('b',null,e[1]);if(e[3]===2||e[3]===3){ttl.appendChild(document.createTextNode(' '));ttl.appendChild(el('span','st wait',e[3]===2?'候補':'時刻未確定'))}r.appendChild(ttl);var pp=el('p',null,e[2]);if(e[4]){var ga=el('a','go',e[4][1]+' →');ga.href=e[4][0];pp.appendChild(ga)}r.appendChild(pp);
+      r.appendChild(el('time',null,e[0]));var ttl=el('b',null,e[1]);if(e[3]===2||e[3]===3){ttl.appendChild(document.createTextNode(' '));ttl.appendChild(el('span','st wait',e[3]===2?'候補':'時刻未確定'))}r.appendChild(ttl);var pp=el('p',null,e[2]);if(e[4]){var ga=el('a','go',e[4][1]+' →');ga.href=e[4][0];pp.appendChild(ga)}if(e[5]){var pa=el('a','go','英語フレーズ →');pa.href='#phrases';pa.dataset.phCat=e[5];pp.appendChild(pa)}r.appendChild(pp);
       evs.appendChild(r);
     });
     body.appendChild(evs);a.appendChild(left);a.appendChild(body);list.appendChild(a);
@@ -1133,6 +1134,8 @@ footer .wrap{display:grid;gap:6px}
     var day=a.closest('#dayList .day');
     if(day)lastDay=day.id;
     else if(a.closest('.nav,.strip'))lastDay=null;
+    if(a.dataset.phCat&&typeof renderPhrases==='function')renderPhrases(a.dataset.phCat);
+    else if(a.getAttribute('href')==='#phrases'&&a.classList.contains('ph-more')&&typeof renderPhrases==='function')renderPhrases('all');
     updateBacks(a.classList.contains('back')?null:t);
     reveal(t,!a.closest('.nav'));
   });
@@ -1178,37 +1181,68 @@ footer .wrap{display:grid;gap:6px}
     {c:'airport-in',en:"I'm staying at ibis Christchurch on Hereford Street.",ja:'ヘレフォード通りの ibis Christchurch に宿泊します。',tip:'聞かれやすい: "Where are you staying?"'},
     {c:'airport-in',en:'I have some packaged snacks / medicine to declare.',ja:'申告する包装食品／薬があります。',tip:'NZは検疫が非常に厳格。迷ったら必ず申告（"Anything to declare?"）'},
     {c:'airport-in',en:'I have nothing to declare.',ja:'申告するものはありません。'},
+    {c:'airport-in',en:'These are commercially packaged Japanese snacks.',ja:'こちらは市販の包装された日本のお菓子です。',tip:'NZ検疫で食べ物を説明する時'},
     {c:'airport-in',en:'Hi, I have a Super Shuttle booking under Takagi. Booking number 9985405, for five people.',ja:'高木名義で予約しているスーパーシャトルです。予約番号9985405、5名です。',tip:'Door 7 外のシャトル乗り場で提示'},
     {c:'airport-in',en:"We're going to ibis Christchurch, 107 Hereford Street.",ja:'行き先は ibis Christchurch（107 Hereford Street）です。'},
+    {c:'airport-in',en:'Excuse me, where is Door 7 for the Super Shuttle pick-up?',ja:'すみません、スーパーシャトル乗り場の7番出口はどこですか？'},
+    {c:'airport-in',en:"Our flight SQ295 just arrived. We're waiting outside Door 7.",ja:'SQ295 便が今到着しました。7番出口の外で待っています。',tip:'シャトルへの連絡・確認時'},
+    {c:'airport-in',en:'Excuse me, which gate is flight SQ295 to Christchurch?',ja:'すみません、クライストチャーチ行き SQ295 便は何番ゲートですか？',tip:'シンガポール・チャンギ空港での乗り継ぎ時'},
+    {c:'airport-in',en:'Could I have some water / a blanket, please?',ja:'お水／毛布をいただけますか？',tip:'機内（SQ635・SQ295・NZ051）で'},
+    {c:'airport-in',en:"Excuse me, my suitcase hasn't come out yet. Here is my baggage tag.",ja:'すみません、スーツケースがまだ出てきません。こちらが手荷物タグです。'},
 
     {c:'hotel',en:'Hi, I have a reservation under [Name]. Sorry for the late check-in.',ja:'［名前］で予約しています。深夜のチェックインで申し訳ありません。',tip:'11/30予約分の深夜到着。パスポートを提示'},
+    {c:'hotel',en:'Is it possible to check in early / check out a little later?',ja:'早めのチェックイン／少し遅めのチェックアウトは可能ですか？'},
     {c:'hotel',en:'Could you keep my luggage for a few hours?',ja:'数時間、荷物を預かってもらえますか？'},
     {c:'hotel',en:"I'd like to check out, please. Could I have a receipt?",ja:'チェックアウトをお願いします。領収書をいただけますか？',tip:'精算用に領収書が必要な場合'},
     {c:'hotel',en:"What's the Wi-Fi password?",ja:'Wi-Fiのパスワードを教えてください。'},
+    {c:'hotel',en:'Could I get extra towels / another pillow, please?',ja:'タオル／枕を追加でいただけますか？'},
+    {c:'hotel',en:'Could you skip room cleaning today?',ja:'今日の部屋の清掃は不要です。'},
+    {c:'hotel',en:"My key card isn't working. Could you reactivate it?",ja:'カードキーが反応しません。再設定していただけますか？'},
     {c:'hotel',en:"Excuse me, the shower / air conditioner in room [Number] isn't working.",ja:'すみません、［部屋番号］号室のシャワー／エアコンが動きません。'},
+    {c:'hotel',en:'Could you call a taxi for us?',ja:'タクシーを呼んでいただけますか？'},
 
     {c:'dining',en:'Can I get [this], please?',ja:'これをいただけますか？',tip:'NZでは持ち帰りは "Takeaway"、店内は "Have here"'},
+    {c:'dining',en:'Takeaway, please.',ja:'持ち帰りでお願いします。',tip:'聞かれやすい: "For here or takeaway?"（店内なら "Have here, please."）'},
+    {c:'dining',en:'Can I get a flat white / iced latte, please?',ja:'フラットホワイト／アイスラテをいただけますか？',tip:'フラットホワイトはNZ定番のコーヒー'},
     {c:'dining',en:'Could I try a sample of this flavor, please?',ja:'この味を試食できますか？',tip:'Rollickin Gelato などのジェラート店で'},
     {c:'dining',en:'What do you recommend?',ja:'おすすめは何ですか？'},
+    {c:'dining',en:'Does this contain nuts / dairy / pork?',ja:'これにはナッツ／乳製品／豚肉が入っていますか？'},
     {c:'dining',en:'Table for [five], please.',ja:'［5名］です。'},
+    {c:'dining',en:'Could we get some tap water / extra plates, please?',ja:'お水／取り皿をいただけますか？',tip:'NZの飲食店では無料の水道水（tap water）を気軽に頼める'},
     {c:'dining',en:'Could we have the bill, please? Can we pay separately?',ja:'お会計をお願いします。別々に支払えますか？',tip:'NZはレジ会計も多く、カードは "PayWave（タッチ決済）" が一般的'},
+    {c:'dining',en:'Could I have a receipt, please?',ja:'レシート（領収書）をいただけますか？'},
+    {c:'dining',en:'Which one is the most popular for souvenirs?',ja:'お土産に一番人気なのはどれですか？',tip:'Cookie Time などの土産店で'},
     {c:'dining',en:'Do you have a bag?',ja:'袋はありますか？'},
     {c:'dining',en:"Are you [Driver's name]? To [destination], please.",ja:'［運転手名］さんですか？［目的地］までお願いします。',tip:'Uber・タクシー乗車時の確認'},
+    {c:'dining',en:'Could you open the boot, please? You can drop us off right here.',ja:'トランクを開けていただけますか？ここで降ろしてください。',tip:'NZ英語ではトランクを "boot" と言う（"trunk" も通じる）'},
 
     {c:'conf',en:"Hi, I'm here to register for ICCE 2026. My name is [Name].",ja:'ICCE 2026 の受付に来ました。［名前］です。'},
     {c:'conf',en:"Nice to meet you. I'm [Name] from Prof. Takagi's lab in Japan. I'm studying [topic].",ja:'はじめまして。日本の高木研究室の［名前］です。［研究テーマ］を研究しています。',tip:'Mitrovic先生ラボ訪問や交流会で'},
+    {c:'conf',en:"Hi, I'm a presenter in this session. Can I test my slides?",ja:'このセッションの発表者です。スライドの接続テストをしてもいいですか？'},
+    {c:'conf',en:'Excuse me, where is my poster board? Do you have tape or pins?',ja:'すみません、ポスターボードはどこですか？テープかピンはありますか？'},
     {c:'conf',en:"Thank you for your question. That's a great point.",ja:'ご質問ありがとうございます。とても良いご指摘です。'},
     {c:'conf',en:'Sorry, could you repeat your question a bit more slowly?',ja:'すみません、もう少しゆっくり質問を繰り返していただけますか？'},
+    {c:'conf',en:"That's an interesting question. Let me check and talk with you after the session.",ja:'興味深いご質問です。詳細を確認して、セッション後にお話しさせてください。',tip:'Q&Aで即答が難しいときの便利な切り返し'},
     {c:'conf',en:'I really enjoyed your talk / poster. Could I ask a quick question?',ja:'発表／ポスターとても面白かったです。少し質問してもいいですか？'},
+    {c:'conf',en:'How did you evaluate the results? What are your next steps?',ja:'結果はどのように評価しましたか？今後の予定は？',tip:'ポスター交流・ラボビジットで'},
+    {c:'conf',en:'Could I have a glass of white wine / orange juice, please?',ja:'白ワイン／オレンジジュースを1杯いただけますか？',tip:'Welcome Reception・バンケットで'},
+    {c:'conf',en:'Thank you so much for hosting us today. It was great talking with you.',ja:'本日はお招きいただきありがとうございました。お話しできて良かったです。',tip:'Mitrovic先生ラボビジット終了時など'},
     {c:'conf',en:'May I take a photo with you?',ja:'一緒に写真を撮ってもいいですか？'},
 
     {c:'airport-out',en:"Hi, I'm checking in for flight NZ051 to Narita. I have one bag to check in.",ja:'成田行き NZ051 便のチェックインです。預け荷物が1つあります。'},
+    {c:'airport-out',en:'Is my bag within the 23 kg limit?',ja:'荷物は23kgの上限以内に収まっていますか？',tip:'NZ051 受託手荷物チェックイン時'},
     {c:'airport-out',en:'Could I have a window / aisle seat, if available?',ja:'空いていれば窓側／通路側の席をお願いできますか？'},
     {c:'airport-out',en:'Do I need to take my laptop and liquids out?',ja:'ノートPCと液体類は出す必要がありますか？',tip:'クライストチャーチ空港の保安検査で'},
+    {c:'airport-out',en:'Excuse me, which way is Gate [Number] / duty-free?',ja:'すみません、［番号］番ゲート／免税店はどちらですか？'},
+    {c:'airport-out',en:'Is flight NZ051 on time? When does boarding start?',ja:'NZ051 便は定刻通りですか？搭乗は何時からですか？'},
 
     {c:'emergency',en:'Sorry, could you speak a little more slowly, please?',ja:'すみません、もう少しゆっくり話していただけますか？'},
     {c:'emergency',en:'Could you say that again, please?',ja:'もう一度言っていただけますか？'},
     {c:'emergency',en:'Could you write it down for me?',ja:'紙（または画面）に書いていただけますか？'},
+    {c:'emergency',en:"I'm sorry, my English isn't very good.",ja:'すみません、英語があまり得意ではありません。'},
+    {c:'emergency',en:'Just a moment, let me translate this on my phone.',ja:'少しお待ちください、スマホで翻訳します。'},
+    {c:'emergency',en:'Excuse me, where are the nearest toilets / ATM?',ja:'すみません、一番近いトイレ／ATMはどこですか？',tip:'NZではトイレは "toilets" や "bathrooms" が一般的'},
+    {c:'emergency',en:"My card didn't go through. Can I try another card?",ja:'カード決済が通りませんでした。別のカードを試してもいいですか？'},
     {c:'emergency',en:'Excuse me, I lost my [phone / wallet / passport] near [place].',ja:'すみません、［場所］の近くで［スマホ／財布／パスポート］をなくしました。'},
     {c:'emergency',en:"I'm not feeling well. Is there a pharmacy or clinic nearby?",ja:'体調が悪いです。近くに薬局か病院はありますか？'}
   ];
@@ -1272,8 +1306,11 @@ footer .wrap{display:grid;gap:6px}
   var phTabs=document.getElementById('phTabs'),phList=document.getElementById('phList'),activeCat='all';
   function renderPhrases(cat){
     activeCat=cat;
+    if(!phTabs||!phList)return;
     [].forEach.call(phTabs.children,function(b){
-      b.setAttribute('aria-selected',b.dataset.cat===cat?'true':'false');
+      var sel=b.dataset.cat===cat;
+      b.setAttribute('aria-selected',sel?'true':'false');
+      if(sel&&b.scrollIntoView)b.scrollIntoView({inline:'nearest',block:'nearest'});
     });
     phList.textContent='';
     phrases.filter(function(p){return cat==='all'||p.c===cat}).forEach(function(p){
@@ -1282,7 +1319,8 @@ footer .wrap{display:grid;gap:6px}
   }
   if(phTabs&&phList){
     phCats.forEach(function(c){
-      var b=el('button','ph-tab',c.label);
+      var cnt=c.id==='all'?phrases.length:phrases.filter(function(p){return p.c===c.id}).length;
+      var b=el('button','ph-tab',c.label+' ('+cnt+')');
       b.type='button';
       b.dataset.cat=c.id;
       b.setAttribute('role','tab');
